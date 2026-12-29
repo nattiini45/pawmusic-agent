@@ -101,3 +101,12 @@ This preserves the plugin experience without pretending the declarative plugin A
 The loop always asks the bridge to summarize each round. If speech synthesis is unavailable or raises `UnsupportedCapabilityError`, the run records `speech.status: "unsupported"` and keeps the text summary instead of failing the music loop.
 
 This is the smallest honest fallback while `stepaudio-3-tts` remains unreachable through the allowed Step Code route. A future bridge can return `speech.status: "generated"` without changing the core loop.
+
+## ADR-011: Defer the realtime stretch behind an explicit capability blocker
+
+**Status:** Accepted
+**Date:** 2026-12-29
+
+`stepaudio-3-realtime` returned `404 model_invalid` through the allowed Step Code CLI route. The declarative plugin API has no supported subscription model-call interface, and the project will not use an API key or direct StepFun HTTP calls to work around that.
+
+No realtime implementation is shipped in this build. Every bridge reports `capabilities.realtime: false`, guarded by a regression test. The core music loop does not depend on realtime and remains complete. A future bridge can add realtime support behind the existing capability boundary without changing the core loop.
