@@ -190,9 +190,9 @@ Validation:
 
 Next:
 
-- Obtain the owner's credit cap, then run one minimal live TTS and Music pilot.
+- Owner approved a US$50 cap in ignored `.pawstack/spend.json`; run one minimal live TTS and Music pilot after `STEP_API_KEY` is configured.
 - Record usage and generated-asset provenance without storing credentials.
 
 ## Current status
 
-The code path for live Music, TTS, and ASR is implemented and quota-free tests pass. The remaining external gate is the owner-approved spend cap and personal `STEP_API_KEY` for a live pilot. Realtime and Gen remain out of scope for the current loop.
+The code path for live Music, TTS, and ASR is implemented and quota-free tests pass. The owner approved a US$50 pilot cap. The remaining external gate is a personal `STEP_API_KEY` in the environment inherited by Step Code, followed by an app restart. Realtime and Gen remain out of scope for the current loop.
