@@ -1,0 +1,8 @@
+.pawstack-tmp/
+node_modules/
+dist/
+coverage/
+runs/
+.stepcode/
+*.log
+.DS_Store
