@@ -31,9 +31,30 @@ tests/          Quota-free unit and integration tests
 
 The core depends only on the `StepCodeBridge` interface. `StepPlanBridge` delegates Step 5 and Chat calls to `CliBridge`, which launches the installed Step Code CLI with argument arrays and captures JSONL. Audio judging uses the bundled `before_provider_request` extension to add an `input_audio` block. Music, TTS, and ASR use a separate audio client restricted to the Step Plan base URL.
 
-## Step Code plugin launcher
+## Step Code Desktop plugin
 
-The source under [plugins/pawmusic-agent](plugins/pawmusic-agent/step.plugin.json) exposes a Pawmusic Agent skill for Step Code Desktop. It is plugin-first at the user interface layer and launches the local CLI because declarative plugins cannot invoke subscription models directly. The CLI's `step-plan` bridge uses Step Code for Step 5/Chat and the Step Plan audio API for Music/TTS/ASR. Local installation and the Desktop trial are pending; see [the plugin README](plugins/pawmusic-agent/README.md).
+The source under [plugins/pawmusic-agent](plugins/pawmusic-agent/step.plugin.json) exposes the Pawmusic Agent skill and a live companion window. It is plugin-first at the user-interface layer while model calls use the local CLI. The companion watches run artifacts over a loopback-only server and shows planning, drafting, judging, export, MIDI reconstruction, rendering, scores, audio, tracks, and project paths.
+
+Step Code Desktop 1.1.3 has no supported custom sidebar or MCP Apps renderer, so the companion is a separate Chrome/Edge app window. On Windows the plugin makes a best-effort attempt to place it beside Step Code.
+
+Build and package the plugin:
+
+```bash
+npm install
+npm run check
+npm run build
+npm link
+npm run package:plugin
+npm run verify:plugin
+```
+
+In Step Code Desktop, choose **Plugins → New → Import plugin**, select `dist/pawmusic-agent-0.3.0.zip`, and confirm plugin id `pawmusic-agent` version `0.3.0`. Start a new conversation, select the installed Pawmusic Agent skill, and send:
+
+```text
+Use Pawmusic Agent to run the quota-free replay demo for a lo-fi intro with a sadder chorus, and keep the live companion open.
+```
+
+The replay trial needs no API key and consumes no model quota. Live audio still uses the CLI's `step-plan` bridge: Step 5 and Chat run through Step Code, while Music/TTS/ASR use the Step Plan audio endpoint. Desktop import, MCP startup through Desktop, companion launch, and beside-chat placement remain owner-side checks until observed. Full prerequisites, MIDI trial steps, and security boundaries are in [the plugin README](plugins/pawmusic-agent/README.md).
 
 ## Requirements
 

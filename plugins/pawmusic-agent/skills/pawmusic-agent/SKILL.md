@@ -7,6 +7,12 @@ description: Turn a typed or spoken music idea into a judged, revised Pawmusic p
 
 Use the `pawmusic-agent` CLI for all model calls. Declarative Step Code plugins cannot invoke subscription models directly, so this skill is the plugin-first launcher for the local CLI.
 
+## Live companion
+
+At the start of a Pawmusic task, call the Pawmusic Live MCP tool `pawmusic_live_watch` with `workspaceDir` set to the current workspace and `open` set to `true`. If the task targets an existing run, also set `runDir` to that run directory. The connector is published as `pawmusic-agent__pawmusic`. This requests the local companion beside Step Code and watches run artifacts as they are written.
+
+If the tool is unavailable, continue with the CLI and report that the live companion could not start. Never read or print credentials to make the connector work.
+
 ## Rules
 
 - Use the CLI's `step-plan` bridge for audio calls; it enforces the Step Plan endpoints.
@@ -43,7 +49,7 @@ Recreate a judged draft as editable Pawmusic MIDI and compare the render with th
 pawmusic-agent recreate --run-dir runs/<timestamp> --engine-dir /path/to/Pawmusic --max-rounds 2
 ```
 
-Use `--bridge replay` for a quota-free recreation. The engine directory can also come from `PAWMUSIC_ENGINE_DIR`.
+Use `--bridge replay` for a quota-free recreation. The engine directory can also come from `PAWMUSIC_ENGINE_DIR`. Before running `recreate`, call `pawmusic_live_watch` again with the same `workspaceDir` and the source run directory as `runDir` so an older run cannot be replaced by a newer unrelated run.
 
 Inspect the live bridge before a run:
 
@@ -51,4 +57,6 @@ Inspect the live bridge before a run:
 pawmusic-agent capabilities --bridge step-plan
 ```
 
-Return the run directory, final scores, summary, and Pawmusic project path to the user. For `recreate`, also return the MIDI project, render path, fidelity scores, and whether the judge was satisfied. Keep each run to at most three judged drafts.
+After a run or recreation, call `pawmusic_live_refresh` and return the companion URL with the run directory, final scores, summary, and Pawmusic project path.
+
+Return the run directory, final scores, summary, companion URL, and Pawmusic project path to the user. For `recreate`, also return the MIDI project, render path, fidelity scores, and whether the judge was satisfied. Keep each run to at most three judged drafts.

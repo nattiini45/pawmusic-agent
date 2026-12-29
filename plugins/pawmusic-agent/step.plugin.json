@@ -1,9 +1,17 @@
 {
   "id": "pawmusic-agent",
   "name": "Pawmusic Agent",
-  "description": "Plan, judge, revise, export, and recreate Pawmusic projects through the Step Code CLI fallback.",
-  "version": "0.2.0",
+  "description": "Plan, judge, revise, export, and recreate Pawmusic projects with a live Desktop companion.",
+  "version": "0.3.0",
   "skills": [
     "skills"
-  ]
+  ],
+  "mcpServers": {
+    "pawmusic": {
+      "command": "node",
+      "args": [
+        "server/mcp-server.mjs"
+      ]
+    }
+  }
 }
