@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { parseCliArgs, runCli } from "../src/cli.ts";
+import { fileURLToPath } from "node:url";
 
 test("parseCliArgs handles commands, flags, and invalid values", () => {
   assert.deepEqual(parseCliArgs(["demo", "--idea", "rainy", "--output", "out", "--max-rounds", "2"]), {
@@ -16,6 +17,9 @@ test("parseCliArgs handles commands, flags, and invalid values", () => {
   assert.equal(parseCliArgs(["demo"]).idea, "lo-fi intro, sadder chorus");
   assert.equal(parseCliArgs(["run"]).bridge, "cli");
   assert.equal(parseCliArgs(["run", "--audio", "idea.wav"]).audioPath, "idea.wav");
+  const audioDemo = parseCliArgs(["demo", "--audio", "idea.wav"]);
+  assert.equal(audioDemo.idea, undefined);
+  assert.equal(audioDemo.audioPath, "idea.wav");
   assert.equal(parseCliArgs(["--version"]).command, "version");
   assert.throws(() => parseCliArgs(["demo", "--bridge", "other"]), /Unsupported bridge/u);
   assert.throws(() => parseCliArgs(["demo", "--output"]), /requires a value/u);
@@ -43,4 +47,27 @@ test("demo command writes a replay result without subscription calls", async (t)
   assert.equal(saved.finalBrief.title, "Rainy Window");
   assert.equal(saved.rounds.length, 3);
   assert.equal(saved.project.projectDir, result.project.projectDir);
+});
+
+test("demo command accepts audio input without injecting the default idea", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "pawmusic-agent-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const audioPath = fileURLToPath(new URL("../fixtures/demo-draft.wav", import.meta.url));
+  const result = (await runCli([
+    "demo",
+    "--audio",
+    audioPath,
+    "--output",
+    root,
+    "--max-rounds",
+    "1",
+  ])) as {
+    input: { kind: string; text: string };
+    rounds: unknown[];
+    project: { projectDir: string };
+  };
+  assert.equal(result.input.kind, "audio");
+  assert.equal(result.input.text, "Mik Alufi Intro Vis A Sed Koras");
+  assert.equal(result.rounds.length, 1);
+  await readFile(path.join(result.project.projectDir, "song.json"), "utf8");
 });

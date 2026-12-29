@@ -25,6 +25,7 @@ function requireCapabilities(
   capabilities: BridgeCapabilities,
   needsTranscription: boolean,
   bridgeKind: StepCodeBridge["kind"],
+  maxRounds: number,
 ): void {
   const required: Array<[keyof BridgeCapabilities, string]> = [
     ["plan", "Step 5 planning"],
@@ -33,6 +34,7 @@ function requireCapabilities(
     ["summarize", "round summaries"],
   ];
   if (needsTranscription) required.push(["transcribe", "speech input"]);
+  if (maxRounds > 1) required.push(["revise", "brief revision"]);
   for (const [capability, label] of required) {
     if (!capabilities[capability]) {
       throw new UnsupportedCapabilityError(
@@ -92,7 +94,7 @@ export async function runMusicLoop(options: MusicLoopOptions): Promise<MusicRunR
   }
 
   const capabilities = options.bridge.capabilities();
-  requireCapabilities(capabilities, hasAudio, options.bridge.kind);
+  requireCapabilities(capabilities, hasAudio, options.bridge.kind, maxRounds);
   const runDir = await createRunDir(options.outputRoot, options.now ?? Date.now());
   let inputText = idea;
   let transcription: TranscriptionResult | undefined;

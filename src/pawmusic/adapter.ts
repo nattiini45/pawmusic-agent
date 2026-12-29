@@ -158,7 +158,7 @@ export async function exportPawmusicProject(options: PawmusicExportOptions): Pro
 
   const createdAt = options.createdAt ?? new Date().toISOString();
   const usedIds = new Set<string>();
-  const tracks: Record<string, TrackRecord> = {};
+  const tracks = Object.create(null) as Record<string, TrackRecord>;
   const recordings: string[] = [];
   const audioAssets = options.draft.stems.length > 0
     ? options.draft.stems
@@ -176,7 +176,7 @@ export async function exportPawmusicProject(options: PawmusicExportOptions): Pro
       id,
       "midi",
       source,
-      { type: "synth", name: "pluck", preset: null, params: {} },
+      { type: "synth", name: "pluck", preset: null, params: { tuning: "tuned" } },
       options.draft,
       createdAt,
     );
