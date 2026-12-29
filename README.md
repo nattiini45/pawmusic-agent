@@ -10,7 +10,7 @@ The Step Code probe verified the subscription CLI route for `step-5` and `stepau
 
 The realtime voice stretch is not implemented because `stepaudio-3-realtime` is not reachable through the allowed Step Code CLI route and the plugin API has no subscription model-call interface. A regression test keeps `capabilities.realtime` false on every bridge. The core loop remains fully usable without realtime; a future supported bridge can add the capability without changing the music loop.
 
-This repository does not use an API key, read session credentials, or call the StepFun HTTP API directly. Live music generation and TTS therefore fail with explicit capability errors until the subscription route exposes those models. Replay mode exercises the planning, judging, and demo path with recorded probe transcripts and a clearly labeled local WAV.
+This repository does not use an API key, read session credentials, or call the StepFun HTTP API directly. Live music generation and TTS therefore fail with explicit capability errors until the subscription route exposes those models. Replay mode exercises the full planning, judging, revision, and export path with recorded probe transcripts and a clearly labeled local WAV.
 
 See [the probe report](docs/stepcode-probe.md) and [decisions](docs/decisions.md) for evidence.
 
@@ -52,6 +52,8 @@ npm run demo -- --idea "lo-fi intro, sadder chorus"
 ```
 
 The demo runs three judged drafts, writes `runs/<timestamp>/result.json`, copies the local demo WAV for each round, exports `runs/<timestamp>/pawmusic/`, and prints the replayed briefs, judgements, summaries, and project path. It does not consume subscription quota and does not claim that StepAudio 3 Music generated the WAV.
+
+See the observed [sample replay run](docs/sample-run.md) for the final brief, scores, round summary, and real-engine Pawmusic validation.
 
 ## Pawmusic export
 

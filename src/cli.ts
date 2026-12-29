@@ -89,7 +89,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
     if (options.bridge !== "replay") {
       throw new Error("The demo command uses replay mode so it never consumes subscription quota.");
     }
-    options.idea ??= DEFAULT_IDEA;
+    if (!options.idea && !options.audioPath) options.idea = DEFAULT_IDEA;
   }
   return options;
 }

@@ -46,7 +46,7 @@ test("Pawmusic adapter writes the stereo-audio fallback with a content-hash reco
     schema_version: number;
     sound: number;
     bars: number;
-    tracks: Record<string, { kind: string; source: string; engine: { type: string } }>;
+    tracks: Record<string, { kind: string; source: string; engine: { type: string; params?: Record<string, unknown> } }>;
   }>(result.songPath);
   assert.equal(song.schema_version, 1);
   assert.equal(song.sound, 3);
@@ -83,14 +83,31 @@ test("Pawmusic adapter writes one track per stem and MIDI asset", async (t) => {
     }),
   });
   const song = await readJson<{
-    tracks: Record<string, { kind: string; source: string; engine: { type: string } }>;
+    tracks: Record<string, { kind: string; source: string; engine: { type: string; params?: Record<string, unknown> } }>;
   }>(result.songPath);
   assert.deepEqual(result.tracks.sort(), ["bass", "drums", "lead"]);
   assert.equal(song.tracks.drums?.kind, "stem");
   assert.equal(song.tracks.bass?.kind, "stem");
   assert.equal(song.tracks.lead?.kind, "midi");
   assert.equal(song.tracks.lead?.engine.type, "synth");
+  assert.deepEqual(song.tracks.lead?.engine.params, { tuning: "tuned" });
   assert.match(song.tracks.lead?.source ?? "", /^midi\/lead-[0-9a-f]{8}\.mid$/u);
+});
+
+test("Pawmusic adapter preserves reserved track ids as own properties", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "pawmusic-agent-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const audioPath = path.join(root, "draft.wav");
+  await writeFile(audioPath, "audio");
+  const result = await exportPawmusicProject({
+    projectDir: path.join(root, "project"),
+    brief,
+    draft: draft(audioPath, { stems: [{ name: "__proto__", path: audioPath }] }),
+  });
+  const song = await readJson<{ tracks: Record<string, { source: string }> }>(result.songPath);
+  assert.deepEqual(result.tracks, ["__proto__"]);
+  assert.equal(Object.hasOwn(song.tracks, "__proto__"), true);
+  assert.match(song.tracks.__proto__?.source ?? "", /^recordings\/__proto__-/u);
 });
 
 test("Pawmusic adapter refuses to overwrite a non-empty project directory", async (t) => {
