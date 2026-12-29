@@ -4,20 +4,28 @@ type ExtensionApi = {
   on(event: "before_provider_request", handler: (event: { payload: unknown }) => unknown): void;
 };
 
-export interface AudioExtensionInput {
+export interface AudioExtensionItem {
   audioPath?: string | undefined;
   mimeType?: string;
   audioData?: string;
 }
 
+export interface AudioExtensionInput extends AudioExtensionItem {
+  items?: AudioExtensionItem[];
+}
+
 export function createAudioExtension(input: AudioExtensionInput) {
-  const audioPath = input.audioPath;
-  const mimeType = input.mimeType ?? "audio/wav";
-  const audio = input.audioData ?? (audioPath ? readFileSync(audioPath).toString("base64") : "");
+  const sourceItems = input.items ?? (input.audioPath || input.audioData ? [input] : []);
+  const items = sourceItems.map((item) => {
+    const audioPath = item.audioPath;
+    const mimeType = item.mimeType ?? "audio/wav";
+    const audio = item.audioData ?? (audioPath ? readFileSync(audioPath).toString("base64") : "");
+    return { mimeType, audio };
+  });
 
   return (pi: ExtensionApi): void => {
     pi.on("before_provider_request", (event) => {
-      if (!audioPath && !input.audioData) return;
+      if (items.length === 0) return;
       const payload = event.payload as
         | { messages?: Array<{ role?: string; content?: unknown }> }
         | undefined;
@@ -35,7 +43,10 @@ export function createAudioExtension(input: AudioExtensionInput) {
           : "";
       user.content = [
         { type: "text", text },
-        { type: "input_audio", input_audio: { data: `data:${mimeType};base64,${audio}` } },
+        ...items.map((item) => ({
+          type: "input_audio",
+          input_audio: { data: `data:${item.mimeType};base64,${item.audio}` },
+        })),
       ];
       return payload;
     });
@@ -43,6 +54,12 @@ export function createAudioExtension(input: AudioExtensionInput) {
 }
 
 export default function (pi: ExtensionApi): void {
+  const files = process.env.PAWMUSIC_AUDIO_FILES;
+  if (files) {
+    const items = JSON.parse(files) as AudioExtensionItem[];
+    createAudioExtension({ items })(pi);
+    return;
+  }
   createAudioExtension({
     audioPath: process.env.PAWMUSIC_AUDIO_FILE,
     mimeType: process.env.PAWMUSIC_AUDIO_MIME ?? "audio/wav",

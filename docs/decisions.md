@@ -125,3 +125,14 @@ Add a `StepPlanBridge` that keeps Step 5 and StepAudio 3 Chat on the existing `C
 The personal key is read only from `STEP_API_KEY` at runtime. It is never persisted, printed, or included in run artifacts. Requests are restricted to `https://api.stepfun.ai/step_plan/v1`, so usage cannot silently fall back to pay-as-you-go endpoints. Errors redact authorization material.
 
 This supersedes the no-API-key/no-direct-HTTP policy in ADR-004 and the corresponding TTS limitation in ADR-010. Realtime remains out of scope until a separate implementation is justified; Gen is not required by the current loop.
+
+## ADR-013: Recreate judged drafts as Pawmusic MIDI and compare the render to the original
+
+**Status:** Accepted
+**Date:** 2026-12-29
+
+Add a `recreate` post-processing command rather than changing the stable music loop. StepAudio 3 Chat analyses the original draft, Step 5 produces a bounded `MidiArrangementPlan`, the adapter writes one MIDI track per planned instrument, and the local Pawmusic engine renders the project back to WAV.
+
+StepAudio 3 Chat then judges the rendered reconstruction with both the original and reconstruction audio in the same request. The fidelity judgement is explicitly against the original draft. Step 5 revises the arrangement from the judge fixes for at most three rounds.
+
+The engine remains external and unmodified. Callers provide its directory through `--engine-dir` or `PAWMUSIC_ENGINE_DIR`. The package writes only Standard MIDI Files and Pawmusic project JSON through its adapter.

@@ -10,7 +10,7 @@ test("plugin manifest declares only real declarative resources", async () => {
   const manifest = JSON.parse(await readFile(path.join(pluginRoot, "step.plugin.json"), "utf8"));
   assert.equal(manifest.id, "pawmusic-agent");
   assert.equal(manifest.name, "Pawmusic Agent");
-  assert.equal(manifest.version, "0.1.0");
+  assert.equal(manifest.version, "0.2.0");
   assert.deepEqual(manifest.skills, ["skills"]);
   assert.equal(manifest.entry, undefined);
   assert.equal(manifest.mcpServers, undefined);
@@ -30,4 +30,5 @@ test("plugin skill has valid frontmatter and safe operating rules", async () => 
   assert.match(skill, /Never ask for, print, or store `STEP_API_KEY`/u);
   assert.match(skill, /pawmusic-agent run --idea/u);
   assert.match(skill, /pawmusic-agent demo/u);
+  assert.match(skill, /pawmusic-agent recreate --run-dir/u);
 });
