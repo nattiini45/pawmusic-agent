@@ -77,6 +77,36 @@ export interface SpeechResult {
   audioPath: string;
 }
 
+export interface SpeechStatus {
+  status: "generated" | "unsupported";
+  audioPath?: string;
+  reason?: string;
+}
+
+export interface MusicRoundResult {
+  round: number;
+  brief: SongBrief;
+  draft: MusicDraft;
+  judgement: JudgeResult;
+  summary: string;
+  speech: SpeechStatus;
+  satisfied: boolean;
+}
+
+export interface MusicRunResult {
+  runDir: string;
+  bridge: BridgeKind;
+  input: {
+    kind: "text" | "audio";
+    text: string;
+    audioPath?: string;
+  };
+  rounds: MusicRoundResult[];
+  finalBrief: SongBrief;
+  finalJudgement: JudgeResult;
+  satisfied: boolean;
+}
+
 export interface BridgeCapabilities {
   plan: boolean;
   revise: boolean;

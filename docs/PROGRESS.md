@@ -76,6 +76,28 @@ Next:
 - Add the Pawmusic project adapter and validate its output against the real engine format.
 - Keep realtime documented as blocked unless a supported subscription route appears.
 
+## Step 4 — Music loop
+
+**Status:** Complete
+
+Works:
+
+- Moved the bridge contract into `src/core/bridge.ts`; the core has no Step Code implementation imports.
+- Added typed and audio input, Step 5 planning, music drafting, structured judging, summaries, and maximum-three-round revision.
+- Added early stopping when average score is at least 8 and no category is below 7.
+- Added per-round artifacts under `runs/<timestamp>/round-N/` and a final `result.json`.
+- Added graceful text-summary fallback when TTS is unavailable, documented in ADR-010.
+- Updated the CLI with `run`, `--audio`, `--max-rounds`, and a full three-round replay demo.
+- `npm run check` passes: typecheck plus 33 tests.
+- `npm run build` passes.
+- `npm run demo` completes three replay rounds and writes the expected artifacts.
+- Live `run --bridge cli` fails fast with an explicit music capability error before consuming quota.
+
+Next:
+
+- Add the Pawmusic project adapter and validate its output against the real engine format.
+- Implement the realtime stretch only if a supported route appears; otherwise keep the documented blocker.
+
 ## Current blocker
 
 The subscription's Step Code CLI path reaches Step 5 and StepAudio 3 Chat, but not the music, TTS, ASR Max, Gen, or Realtime endpoints. The project will not use an API key or direct StepFun HTTP calls to work around this. The core loop and Pawmusic export will be completed and validated with recorded transcripts and a labeled demo draft.
