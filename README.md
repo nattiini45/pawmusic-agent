@@ -47,7 +47,23 @@ npm run build
 npm run demo -- --idea "lo-fi intro, sadder chorus"
 ```
 
-The demo writes `runs/<timestamp>/demo-result.json`, copies the local demo WAV, and prints the replayed brief, judgement, and summary. It does not consume subscription quota and does not claim that StepAudio 3 Music generated the WAV.
+The demo runs three judged drafts, writes `runs/<timestamp>/result.json`, copies the local demo WAV for each round, and prints the replayed briefs, judgements, and summaries. It does not consume subscription quota and does not claim that StepAudio 3 Music generated the WAV.
+
+## Run commands
+
+Typed idea through the live CLI bridge:
+
+```bash
+npx tsx src/cli.ts run --idea "lo-fi intro, sadder chorus"
+```
+
+Spoken idea through the live CLI bridge:
+
+```bash
+npx tsx src/cli.ts run --audio "idea.wav"
+```
+
+The live command fails before making a model call when the selected bridge lacks music generation. This preserves subscription quota and makes the current blocker explicit. Use `demo` for the complete quota-free path.
 
 ## Inspect bridge capabilities
 

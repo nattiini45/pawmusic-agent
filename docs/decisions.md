@@ -92,3 +92,12 @@ Branches are therefore stacked: each draft PR targets the previous step branch. 
 The product remains plugin-first at the user interface layer. The plugin contributes a skill that instructs Step Code to run the `pawmusic-agent` CLI. It does not execute an entry script, call models itself, or handle credentials.
 
 This preserves the plugin experience without pretending the declarative plugin API has a subscription model-call interface. The CLI remains the only production model bridge until Step Code exposes a supported plugin API.
+
+## ADR-010: Save text summaries when TTS is unavailable
+
+**Status:** Accepted
+**Date:** 2026-12-29
+
+The loop always asks the bridge to summarize each round. If speech synthesis is unavailable or raises `UnsupportedCapabilityError`, the run records `speech.status: "unsupported"` and keeps the text summary instead of failing the music loop.
+
+This is the smallest honest fallback while `stepaudio-3-tts` remains unreachable through the allowed Step Code route. A future bridge can return `speech.status: "generated"` without changing the core loop.
