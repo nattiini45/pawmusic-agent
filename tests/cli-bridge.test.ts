@@ -49,10 +49,20 @@ test("CliBridge reports reachable capabilities and explicit audio blockers", asy
   });
   await assert.rejects(
     bridge.generateMusic({ brief: {} as never, round: 1, outputPath: "out.wav", workDir: "." }),
-    UnsupportedCapabilityError,
+    (error: unknown) => {
+      assert.ok(error instanceof UnsupportedCapabilityError);
+      assert.match(error.reason, /chat-only Step Code bridge/u);
+      assert.match(error.reason, /--bridge step-plan/u);
+      return true;
+    },
   );
   await assert.rejects(
     bridge.synthesizeSpeech({ text: "hello", outputPath: "out.wav", workDir: "." }),
-    UnsupportedCapabilityError,
+    (error: unknown) => {
+      assert.ok(error instanceof UnsupportedCapabilityError);
+      assert.match(error.reason, /chat-only Step Code bridge/u);
+      assert.match(error.reason, /--bridge step-plan/u);
+      return true;
+    },
   );
 });

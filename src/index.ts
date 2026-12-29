@@ -6,4 +6,6 @@ export * from "./core/loop.ts";
 export * from "./bridges/cli.ts";
 export * from "./bridges/plugin.ts";
 export * from "./bridges/replay.ts";
+export * from "./bridges/step-plan-audio.ts";
+export * from "./bridges/step-plan.ts";
 export * from "./pawmusic/adapter.ts";

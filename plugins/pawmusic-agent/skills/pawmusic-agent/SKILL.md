@@ -1,19 +1,21 @@
 ---
 name: pawmusic-agent
-description: Turn a typed or spoken music idea into a judged, revised Pawmusic project using the user's Step Plan through Step Code.
+description: Turn a typed or spoken music idea into a judged, revised Pawmusic project using Step Code and the user's Step Plan audio models.
 ---
 
 # Pawmusic Agent
 
-Use the `pawmusic-agent` CLI for all model calls. Declarative Step Code plugins cannot invoke subscription models directly, so this skill is the plugin-first launcher for the CLI fallback.
+Use the `pawmusic-agent` CLI for all model calls. Declarative Step Code plugins cannot invoke subscription models directly, so this skill is the plugin-first launcher for the local CLI.
 
 ## Rules
 
-- Never call the StepFun HTTP API directly.
-- Never ask for, read, print, or store an API key, bearer token, or session credential.
+- Use the CLI's `step-plan` bridge for audio calls; it enforces the Step Plan endpoints.
+- Never ask for, print, or store `STEP_API_KEY`. The CLI reads it from the environment and keeps it in memory.
+- Never read or print Step Code bearer tokens or session credentials.
 - Use Step 5 for planning, revision, and round summaries.
-- Use StepAudio 3 Chat for audio judgement and speech-input fallback.
-- If music or TTS is unavailable, report the exact capability error. Do not substitute another model or claim a demo WAV was model-generated.
+- Use StepAudio 3 Chat for audio judgement.
+- Use StepAudio 3 Music for drafts, StepAudio 3 ASR Max for spoken input, and StepAudio 3 TTS for round summaries.
+- If a capability fails, report the exact error. Do not substitute another model or claim a demo WAV was model-generated.
 
 ## Commands
 
@@ -38,7 +40,7 @@ pawmusic-agent demo --idea "lo-fi intro, sadder chorus"
 Inspect the live bridge before a run:
 
 ```bash
-pawmusic-agent capabilities --bridge cli
+pawmusic-agent capabilities --bridge step-plan
 ```
 
 Return the run directory, final scores, summary, and Pawmusic project path to the user. Keep each run to at most three judged drafts.

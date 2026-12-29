@@ -255,14 +255,14 @@ export class CliBridge implements StepCodeBridge {
   async generateMusic(_request: GenerateMusicRequest): Promise<MusicDraft> {
     throw new UnsupportedCapabilityError(
       "generateMusic",
-      "Step Code's subscription CLI path does not expose stepaudio-3-music; the probe returned 404 model_invalid.",
+      "Step Plan includes stepaudio-3-music, but this chat-only Step Code bridge does not call the audio API. Select --bridge step-plan for live music generation.",
     );
   }
 
   async synthesizeSpeech(_request: SynthesizeSpeechRequest): Promise<SpeechResult> {
     throw new UnsupportedCapabilityError(
       "synthesizeSpeech",
-      "Step Code's subscription CLI path does not expose stepaudio-3-tts; the probe returned 404 model_invalid.",
+      "Step Plan includes stepaudio-3-tts, but this chat-only Step Code bridge does not call the audio API. Select --bridge step-plan for live speech synthesis.",
     );
   }
 }

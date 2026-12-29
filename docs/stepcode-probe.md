@@ -50,7 +50,7 @@ Observed:
 - `entry-ran.txt` was **not** created.
 - The model call itself succeeded through the normal CLI session.
 
-Conclusion: declarative plugin resources load, but a plugin cannot invoke Step 5 or audio models through a plugin entry point. An MCP server would need its own model access and credentials; using the Step Plan bearer token for direct HTTP would violate this project's constraints.
+Conclusion: declarative plugin resources load, but a plugin cannot invoke Step 5 or audio models through a plugin entry point. An MCP server would need its own model access and credentials; using the Step Plan bearer token for direct HTTP would have violated the project's original constraints. ADR-012 later superseded those constraints for the documented audio API.
 
 ### Desktop loading and testing
 
@@ -111,9 +111,17 @@ step-5
 
 The Step provider source explains why: it keeps only chat-capable model types and filters TTS, ASR, realtime voice, image, and similar types from the coding-agent catalog. Explicit unknown model IDs fall back to a custom chat-completions model, which is why `stepaudio-3-chat` works while the other audio IDs return `model_invalid`.
 
+## Step Plan entitlement clarification
+
+StepFun's [December 2026 announcement](https://platform.stepfun.ai/docs/en/announcements/step-plan-stepaudio-3) states that, as of December 28, 2026, Step Plan Credits can call six StepAudio 3 models: Realtime, Chat, TTS, Gen, Music, and ASR Max. The five model guides linked from the plan page confirm the model IDs and link to the Step Plan audio integration.
+
+The [Audio Model Integration guide](https://platform.stepfun.ai/docs/en/step-plan/integrations/audio-api) documents the transport precisely: use a **personal API key** and the `/step_plan/v1/audio/...` endpoints. Music uses `POST /step_plan/v1/audio/music/submit` and `POST /step_plan/v1/audio/music/query`; TTS, ASR, Gen, and Realtime have equivalent direct HTTP or WebSocket endpoints.
+
+Therefore the models are included in the subscription. They are unavailable only through the Step Code plugin and CLI chat provider: the plugin has no subscription model-call API, and the CLI provider is a chat-completions client. The initial probe did not use the documented personal-key audio API because of the original project constraint; ADR-012 later superseded that constraint.
+
 ## Audio chat extension probe
 
-The CLI extension hook `before_provider_request` can replace the outgoing chat-completions payload. A temporary extension read a local WAV, base64-encoded it, and added an `input_audio` content block. This stays inside Step Code's subscription request path; Pawmusic Agent does not call HTTP directly or handle a token.
+The CLI extension hook `before_provider_request` can replace the outgoing chat-completions payload. A temporary extension read a local WAV, base64-encoded it, and added an `input_audio` content block. This chat path stays inside Step Code's subscription request route; the separate Step Plan audio client added by ADR-012 handles only the documented audio endpoints.
 
 Two real runs:
 
@@ -131,7 +139,7 @@ Two real runs:
 }
 ```
 
-This makes `stepaudio-3-chat` the judge model and the speech-input fallback when `stepaudio-3-asr-max` is unavailable.
+This makes `stepaudio-3-chat` the judge model and the speech-input fallback for the chat-only `CliBridge`. `StepPlanBridge` uses ASR Max for spoken input.
 
 ## Pawmusic format findings
 
@@ -163,9 +171,15 @@ Evidence:
 1. The plugin route has no supported model-invocation API and does not execute `entry` scripts.
 2. The CLI reaches `step-5` and `stepaudio-3-chat` through the existing Step Plan session.
 3. A CLI extension can attach audio to `stepaudio-3-chat` without direct HTTP or credential handling.
-4. Music, TTS, ASR Max, Gen, and Realtime are not reachable through the allowed CLI chat-completions path. Music was tried three ways and failed the same way.
+4. Music, TTS, ASR Max, Gen, and Realtime are included in Step Plan but are not reachable through the CLI chat-completions path. Music was tried three ways and failed the same way. The official Step Plan audio route requires a personal API key and direct audio endpoints, which the project forbade at the time; ADR-012 superseded that policy.
 
 The core will keep a `StepCodeBridge` interface. The CLI implementation supports planning, revision, speech fallback, and audio judging. Unsupported audio operations will fail with a specific error rather than silently substituting another model. A replay/demo path will use the recorded transcripts above plus a clearly labeled local draft so the judge, revision policy, and Pawmusic export remain testable.
+
+## Implementation update
+
+ADR-012 supersedes the initial transport restriction. `StepPlanBridge` now keeps Step 5 and Chat on `CliBridge` and calls the documented Step Plan audio endpoints for Music, TTS, and ASR Max. The CLI `run` command defaults to this bridge. Requests are restricted to `https://api.stepfun.ai/step_plan/v1`, and the personal key is read only from `STEP_API_KEY` at runtime.
+
+The implementation is covered by quota-free tests with injected fetch responses. A capped live pilot remains pending until the owner approves a credit limit.
 
 ## Sources
 
