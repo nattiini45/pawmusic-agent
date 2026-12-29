@@ -10,10 +10,12 @@ test("plugin manifest declares only real declarative resources", async () => {
   const manifest = JSON.parse(await readFile(path.join(pluginRoot, "step.plugin.json"), "utf8"));
   assert.equal(manifest.id, "pawmusic-agent");
   assert.equal(manifest.name, "Pawmusic Agent");
-  assert.equal(manifest.version, "0.2.0");
+  assert.equal(manifest.version, "0.3.0");
   assert.deepEqual(manifest.skills, ["skills"]);
+  assert.deepEqual(manifest.mcpServers, {
+    pawmusic: { command: "node", args: ["server/mcp-server.mjs"] },
+  });
   assert.equal(manifest.entry, undefined);
-  assert.equal(manifest.mcpServers, undefined);
   assert.equal((await stat(path.join(pluginRoot, "skills"))).isDirectory(), true);
 });
 
@@ -31,4 +33,12 @@ test("plugin skill has valid frontmatter and safe operating rules", async () => 
   assert.match(skill, /pawmusic-agent run --idea/u);
   assert.match(skill, /pawmusic-agent demo/u);
   assert.match(skill, /pawmusic-agent recreate --run-dir/u);
+  assert.match(skill, /pawmusic_live_watch/u);
+  assert.match(skill, /pawmusic_live_refresh/u);
+});
+
+test("window positioning verifies the native SetWindowPos result", async () => {
+  const positioner = await readFile(path.join(pluginRoot, "server", "position-window.ps1"), "utf8");
+  assert.match(positioner, /if \(-not \[PawmusicWindowNative\]::SetWindowPos/u);
+  assert.match(positioner, /exit 4/u);
 });

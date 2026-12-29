@@ -226,11 +226,47 @@ Live pilot:
 - Final render: 22.0 seconds including the engine's 2-second tail, -25.7 LUFS integrated, -10.2 dBFS true peak. The original excerpt is -16.0 LUFS and -1.5 dBFS true peak.
 - The pipeline is functionally verified, but timbre, loudness, and fidelity remain below the approval bar.
 - Direct plan-balance measurement was unavailable because `STEP_API_KEY` was unset in the shell; Step Code transcript usage and latencies were recorded instead.
-- Independent deepseek-flash review found eleven concrete issues; all were addressed with regression coverage for path traversal, credential isolation/redaction, preflight/retry behavior, revision context, MIDI overlaps, replay provenance, channel rules, CLI bridge validation, and audio ordering.
-+ Independent deepseek-flash review found eleven concrete issues; all were addressed with regression coverage for path traversal, credential isolation/redaction, preflight/retry behavior, revision context, MIDI overlaps, replay provenance, channel rules, CLI bridge validation, and audio ordering. A second deepseek-flash review found no remaining blocking issue.
+- Independent deepseek-flash review found eleven concrete issues; all were addressed with regression coverage for path traversal, credential isolation/redaction, preflight/retry behavior, revision context, MIDI overlaps, replay provenance, channel rules, CLI bridge validation, and audio ordering. A second deepseek-flash review found no remaining blocking issue.
 
 Evidence: `docs/sample-midi-recreation-run.md`
 
 Next:
 
 - Improve reconstruction quality with better Pawmusic synth parameters, level matching, swing/humanisation, and texture support before calling the MIDI path production-ready.
+
+## Step 10 — Step Code Desktop live companion
+
+**Status:** Implemented and locally verified; Desktop import and owner trial pending
+
+Works:
+
+- Confirmed Step Code Desktop 1.1.3 supports declarative skills and MCP connectors but has no documented custom sidebar or MCP Apps renderer.
+- Added plugin version `0.3.0` with a local MCP stdio connector, loopback-only HTTP/SSE server, and dedicated Chrome/Edge companion window.
+- Added incremental discovery for music and MIDI runs, including brief-only, draft, judgement, export, render, and round-transition states.
+- Added a five-stage Draft → Judge → Export → MIDI → Render pipeline with accessible text state.
+- Added original/reconstruction audio transports, judged-round ledger, MIDI track lanes, fidelity scores, fixes, and project paths.
+- Added monotonic revisions, serialized refreshes, serialized MCP tool calls, and stale-response rejection.
+- Restricted audio responses to audio MIME types with `nosniff`; added Host/Origin checks and canonical workspace containment.
+- Stripped credential-shaped environment variables from browser, PowerShell, and file-manager children.
+- Required a non-empty render and receipt before exposing partial MIDI audio; kept run results in `exporting` until the Pawmusic project is complete.
+- Made MIDI recreation activity promote its owning run during auto-discovery, and updated the skill to pass `runDir` for older-run recreation.
+- Changed window/file-manager reporting to distinguish launch requests from verified positioning; missing targets now fail instead of reporting success.
+- Added 16 captured UI states at 560×920 and 390×844 with source/PNG provenance sidecars.
+- Added a portable ZIP packaging script with an explicit runtime-file allowlist and CRC/name validation.
+
+Validation:
+
+- `npm run check` passes: typecheck plus 107 tests.
+- `npm run build` passes.
+- `npm run verify:plugin` validates the portable ZIP allowlist, CRC, entry names, and source-byte parity.
+- `npm run verify:review` validates all 16 screenshot provenance sidecars against current PNG/source hashes and dimensions.
+- The Impeccable detector returns no findings for the shipped UI.
+- Final captures show no horizontal overflow at 560 or 390 pixels; both replay audio files load metadata and report a 2-second duration.
+- The disconnected capture retains the loaded live run and audio after the event stream is interrupted.
+
+Pending owner-side checks:
+
+- Import `dist/pawmusic-agent-0.3.0.zip` through **Plugins → New → Import plugin**.
+- Confirm Desktop starts the MCP connector and opens the companion window.
+- Confirm best-effort beside-chat positioning on the owner's display.
+- Run the quota-free UI trial and optional replay MIDI recreation trial from a new conversation.

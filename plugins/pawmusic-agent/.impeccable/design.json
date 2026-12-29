@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T22:06:20.817Z",
+  "title": "Design System: Pawmusic Live",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f3f5f7",
+        "tonalRamp": [
+          "oklch(0.1500 0.0034 247.86)",
+          "oklch(0.2643 0.0034 247.86)",
+          "oklch(0.3786 0.0034 247.86)",
+          "oklch(0.4929 0.0034 247.86)",
+          "oklch(0.6071 0.0034 247.86)",
+          "oklch(0.7214 0.0034 247.86)",
+          "oklch(0.8357 0.0034 247.86)",
+          "oklch(0.9500 0.0034 247.86)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(0.1500 0.0000 89.88)",
+          "oklch(0.2643 0.0000 89.88)",
+          "oklch(0.3786 0.0000 89.88)",
+          "oklch(0.4929 0.0000 89.88)",
+          "oklch(0.6071 0.0000 89.88)",
+          "oklch(0.7214 0.0000 89.88)",
+          "oklch(0.8357 0.0000 89.88)",
+          "oklch(0.9500 0.0000 89.88)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(0.1500 0.0000 89.88)",
+          "oklch(0.2643 0.0000 89.88)",
+          "oklch(0.3786 0.0000 89.88)",
+          "oklch(0.4929 0.0000 89.88)",
+          "oklch(0.6071 0.0000 89.88)",
+          "oklch(0.7214 0.0000 89.88)",
+          "oklch(0.8357 0.0000 89.88)",
+          "oklch(0.9500 0.0000 89.88)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#18212b",
+        "tonalRamp": [
+          "oklch(0.1500 0.0232 251.43)",
+          "oklch(0.2643 0.0232 251.43)",
+          "oklch(0.3786 0.0232 251.43)",
+          "oklch(0.4929 0.0232 251.43)",
+          "oklch(0.6071 0.0232 251.43)",
+          "oklch(0.7214 0.0232 251.43)",
+          "oklch(0.8357 0.0232 251.43)",
+          "oklch(0.9500 0.0232 251.43)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#536171",
+        "tonalRamp": [
+          "oklch(0.1500 0.0310 251.91)",
+          "oklch(0.2643 0.0310 251.91)",
+          "oklch(0.3786 0.0310 251.91)",
+          "oklch(0.4929 0.0310 251.91)",
+          "oklch(0.6071 0.0310 251.91)",
+          "oklch(0.7214 0.0310 251.91)",
+          "oklch(0.8357 0.0310 251.91)",
+          "oklch(0.9500 0.0310 251.91)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d6dde4",
+        "tonalRamp": [
+          "oklch(0.1500 0.0122 247.96)",
+          "oklch(0.2643 0.0122 247.96)",
+          "oklch(0.3786 0.0122 247.96)",
+          "oklch(0.4929 0.0122 247.96)",
+          "oklch(0.6071 0.0122 247.96)",
+          "oklch(0.7214 0.0122 247.96)",
+          "oklch(0.8357 0.0122 247.96)",
+          "oklch(0.9500 0.0122 247.96)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#b8c3ce",
+        "tonalRamp": [
+          "oklch(0.1500 0.0197 248.07)",
+          "oklch(0.2643 0.0197 248.07)",
+          "oklch(0.3786 0.0197 248.07)",
+          "oklch(0.4929 0.0197 248.07)",
+          "oklch(0.6071 0.0197 248.07)",
+          "oklch(0.7214 0.0197 248.07)",
+          "oklch(0.8357 0.0197 248.07)",
+          "oklch(0.9500 0.0197 248.07)"
+        ]
+      },
+      "header": {
+        "role": "neutral",
+        "displayName": "Graphite Header",
+        "canonical": "#18212b",
+        "tonalRamp": [
+          "oklch(0.1500 0.0232 251.43)",
+          "oklch(0.2643 0.0232 251.43)",
+          "oklch(0.3786 0.0232 251.43)",
+          "oklch(0.4929 0.0232 251.43)",
+          "oklch(0.6071 0.0232 251.43)",
+          "oklch(0.7214 0.0232 251.43)",
+          "oklch(0.8357 0.0232 251.43)",
+          "oklch(0.9500 0.0232 251.43)"
+        ]
+      },
+      "header-muted": {
+        "role": "neutral",
+        "displayName": "Header Muted",
+        "canonical": "#b9c5d2",
+        "tonalRamp": [
+          "oklch(0.1500 0.0226 250.25)",
+          "oklch(0.2643 0.0226 250.25)",
+          "oklch(0.3786 0.0226 250.25)",
+          "oklch(0.4929 0.0226 250.25)",
+          "oklch(0.6071 0.0226 250.25)",
+          "oklch(0.7214 0.0226 250.25)",
+          "oklch(0.8357 0.0226 250.25)",
+          "oklch(0.9500 0.0226 250.25)"
+        ]
+      },
+      "header-text": {
+        "role": "neutral",
+        "displayName": "Header Text",
+        "canonical": "#f7f9fc",
+        "tonalRamp": [
+          "oklch(0.1500 0.0045 258.32)",
+          "oklch(0.2643 0.0045 258.32)",
+          "oklch(0.3786 0.0045 258.32)",
+          "oklch(0.4929 0.0045 258.32)",
+          "oklch(0.6071 0.0045 258.32)",
+          "oklch(0.7214 0.0045 258.32)",
+          "oklch(0.8357 0.0045 258.32)",
+          "oklch(0.9500 0.0045 258.32)"
+        ]
+      },
+      "header-hover": {
+        "role": "neutral",
+        "displayName": "Header Hover",
+        "canonical": "#273441",
+        "tonalRamp": [
+          "oklch(0.1500 0.0292 248.76)",
+          "oklch(0.2643 0.0292 248.76)",
+          "oklch(0.3786 0.0292 248.76)",
+          "oklch(0.4929 0.0292 248.76)",
+          "oklch(0.6071 0.0292 248.76)",
+          "oklch(0.7214 0.0292 248.76)",
+          "oklch(0.8357 0.0292 248.76)",
+          "oklch(0.9500 0.0292 248.76)"
+        ]
+      },
+      "header-control-border": {
+        "role": "neutral",
+        "displayName": "Header Control Border",
+        "canonical": "#435160",
+        "tonalRamp": [
+          "oklch(0.1500 0.0306 250.33)",
+          "oklch(0.2643 0.0306 250.33)",
+          "oklch(0.3786 0.0306 250.33)",
+          "oklch(0.4929 0.0306 250.33)",
+          "oklch(0.6071 0.0306 250.33)",
+          "oklch(0.7214 0.0306 250.33)",
+          "oklch(0.8357 0.0306 250.33)",
+          "oklch(0.9500 0.0306 250.33)"
+        ]
+      },
+      "header-rule": {
+        "role": "neutral",
+        "displayName": "Header Rule",
+        "canonical": "#465363",
+        "tonalRamp": [
+          "oklch(0.1500 0.0312 253.78)",
+          "oklch(0.2643 0.0312 253.78)",
+          "oklch(0.3786 0.0312 253.78)",
+          "oklch(0.4929 0.0312 253.78)",
+          "oklch(0.6071 0.0312 253.78)",
+          "oklch(0.7214 0.0312 253.78)",
+          "oklch(0.8357 0.0312 253.78)",
+          "oklch(0.9500 0.0312 253.78)"
+        ]
+      },
+      "header-stage": {
+        "role": "neutral",
+        "displayName": "Header Stage",
+        "canonical": "#657386",
+        "tonalRamp": [
+          "oklch(0.1500 0.0341 256.08)",
+          "oklch(0.2643 0.0341 256.08)",
+          "oklch(0.3786 0.0341 256.08)",
+          "oklch(0.4929 0.0341 256.08)",
+          "oklch(0.6071 0.0341 256.08)",
+          "oklch(0.7214 0.0341 256.08)",
+          "oklch(0.8357 0.0341 256.08)",
+          "oklch(0.9500 0.0341 256.08)"
+        ]
+      },
+      "connection-idle": {
+        "role": "neutral",
+        "displayName": "Connection Idle",
+        "canonical": "#8b98a6",
+        "tonalRamp": [
+          "oklch(0.1500 0.0256 250.18)",
+          "oklch(0.2643 0.0256 250.18)",
+          "oklch(0.3786 0.0256 250.18)",
+          "oklch(0.4929 0.0256 250.18)",
+          "oklch(0.6071 0.0256 250.18)",
+          "oklch(0.7214 0.0256 250.18)",
+          "oklch(0.8357 0.0256 250.18)",
+          "oklch(0.9500 0.0256 250.18)"
+        ]
+      },
+      "audio-surface": {
+        "role": "neutral",
+        "displayName": "Audio Surface",
+        "canonical": "#fbfcfd",
+        "tonalRamp": [
+          "oklch(0.1500 0.0017 247.84)",
+          "oklch(0.2643 0.0017 247.84)",
+          "oklch(0.3786 0.0017 247.84)",
+          "oklch(0.4929 0.0017 247.84)",
+          "oklch(0.6071 0.0017 247.84)",
+          "oklch(0.7214 0.0017 247.84)",
+          "oklch(0.8357 0.0017 247.84)",
+          "oklch(0.9500 0.0017 247.84)"
+        ]
+      },
+      "badge-surface": {
+        "role": "neutral",
+        "displayName": "Badge Surface",
+        "canonical": "#f7f9fb",
+        "tonalRamp": [
+          "oklch(0.1500 0.0034 247.86)",
+          "oklch(0.2643 0.0034 247.86)",
+          "oklch(0.3786 0.0034 247.86)",
+          "oklch(0.4929 0.0034 247.86)",
+          "oklch(0.6071 0.0034 247.86)",
+          "oklch(0.7214 0.0034 247.86)",
+          "oklch(0.8357 0.0034 247.86)",
+          "oklch(0.9500 0.0034 247.86)"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#2457d6",
+        "tonalRamp": [
+          "oklch(0.1500 0.2028 263.88)",
+          "oklch(0.2643 0.2028 263.88)",
+          "oklch(0.3786 0.2028 263.88)",
+          "oklch(0.4929 0.2028 263.88)",
+          "oklch(0.6071 0.2028 263.88)",
+          "oklch(0.7214 0.2028 263.88)",
+          "oklch(0.8357 0.2028 263.88)",
+          "oklch(0.9500 0.2028 263.88)"
+        ]
+      },
+      "cobalt-dark": {
+        "role": "primary",
+        "displayName": "Cobalt Dark",
+        "canonical": "#183f9f",
+        "tonalRamp": [
+          "oklch(0.1500 0.1621 263.80)",
+          "oklch(0.2643 0.1621 263.80)",
+          "oklch(0.3786 0.1621 263.80)",
+          "oklch(0.4929 0.1621 263.80)",
+          "oklch(0.6071 0.1621 263.80)",
+          "oklch(0.7214 0.1621 263.80)",
+          "oklch(0.8357 0.1621 263.80)",
+          "oklch(0.9500 0.1621 263.80)"
+        ]
+      },
+      "cobalt-soft": {
+        "role": "primary",
+        "displayName": "Cobalt Soft",
+        "canonical": "#e8efff",
+        "tonalRamp": [
+          "oklch(0.1500 0.0228 266.91)",
+          "oklch(0.2643 0.0228 266.91)",
+          "oklch(0.3786 0.0228 266.91)",
+          "oklch(0.4929 0.0228 266.91)",
+          "oklch(0.6071 0.0228 266.91)",
+          "oklch(0.7214 0.0228 266.91)",
+          "oklch(0.8357 0.0228 266.91)",
+          "oklch(0.9500 0.0228 266.91)"
+        ]
+      },
+      "cobalt-border": {
+        "role": "primary",
+        "displayName": "Cobalt Border",
+        "canonical": "#d4def7",
+        "tonalRamp": [
+          "oklch(0.1500 0.0359 268.28)",
+          "oklch(0.2643 0.0359 268.28)",
+          "oklch(0.3786 0.0359 268.28)",
+          "oklch(0.4929 0.0359 268.28)",
+          "oklch(0.6071 0.0359 268.28)",
+          "oklch(0.7214 0.0359 268.28)",
+          "oklch(0.8357 0.0359 268.28)",
+          "oklch(0.9500 0.0359 268.28)"
+        ]
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "oklch(0.1500 0.1455 49.00)",
+          "oklch(0.2643 0.1455 49.00)",
+          "oklch(0.3786 0.1455 49.00)",
+          "oklch(0.4929 0.1455 49.00)",
+          "oklch(0.6071 0.1455 49.00)",
+          "oklch(0.7214 0.1455 49.00)",
+          "oklch(0.8357 0.1455 49.00)",
+          "oklch(0.9500 0.1455 49.00)"
+        ]
+      },
+      "orange-soft": {
+        "role": "secondary",
+        "displayName": "Signal Orange Soft",
+        "canonical": "#fff1df",
+        "tonalRamp": [
+          "oklch(0.1500 0.0282 74.31)",
+          "oklch(0.2643 0.0282 74.31)",
+          "oklch(0.3786 0.0282 74.31)",
+          "oklch(0.4929 0.0282 74.31)",
+          "oklch(0.6071 0.0282 74.31)",
+          "oklch(0.7214 0.0282 74.31)",
+          "oklch(0.8357 0.0282 74.31)",
+          "oklch(0.9500 0.0282 74.31)"
+        ]
+      },
+      "orange-border": {
+        "role": "secondary",
+        "displayName": "Signal Orange Border",
+        "canonical": "#f0d0a8",
+        "tonalRamp": [
+          "oklch(0.1500 0.0637 73.03)",
+          "oklch(0.2643 0.0637 73.03)",
+          "oklch(0.3786 0.0637 73.03)",
+          "oklch(0.4929 0.0637 73.03)",
+          "oklch(0.6071 0.0637 73.03)",
+          "oklch(0.7214 0.0637 73.03)",
+          "oklch(0.8357 0.0637 73.03)",
+          "oklch(0.9500 0.0637 73.03)"
+        ]
+      },
+      "signal-orange": {
+        "role": "secondary",
+        "displayName": "Bright Signal Orange",
+        "canonical": "#ffab66",
+        "tonalRamp": [
+          "oklch(0.1500 0.1306 58.84)",
+          "oklch(0.2643 0.1306 58.84)",
+          "oklch(0.3786 0.1306 58.84)",
+          "oklch(0.4929 0.1306 58.84)",
+          "oklch(0.6071 0.1306 58.84)",
+          "oklch(0.7214 0.1306 58.84)",
+          "oklch(0.8357 0.1306 58.84)",
+          "oklch(0.9500 0.1306 58.84)"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Success Green",
+        "canonical": "#1f6b4f",
+        "tonalRamp": [
+          "oklch(0.1500 0.0868 164.46)",
+          "oklch(0.2643 0.0868 164.46)",
+          "oklch(0.3786 0.0868 164.46)",
+          "oklch(0.4929 0.0868 164.46)",
+          "oklch(0.6071 0.0868 164.46)",
+          "oklch(0.7214 0.0868 164.46)",
+          "oklch(0.8357 0.0868 164.46)",
+          "oklch(0.9500 0.0868 164.46)"
+        ]
+      },
+      "green-soft": {
+        "role": "tertiary",
+        "displayName": "Success Green Soft",
+        "canonical": "#e5f3ec",
+        "tonalRamp": [
+          "oklch(0.1500 0.0175 164.65)",
+          "oklch(0.2643 0.0175 164.65)",
+          "oklch(0.3786 0.0175 164.65)",
+          "oklch(0.4929 0.0175 164.65)",
+          "oklch(0.6071 0.0175 164.65)",
+          "oklch(0.7214 0.0175 164.65)",
+          "oklch(0.8357 0.0175 164.65)",
+          "oklch(0.9500 0.0175 164.65)"
+        ]
+      },
+      "green-border": {
+        "role": "tertiary",
+        "displayName": "Success Green Border",
+        "canonical": "#bfdfcf",
+        "tonalRamp": [
+          "oklch(0.1500 0.0403 163.88)",
+          "oklch(0.2643 0.0403 163.88)",
+          "oklch(0.3786 0.0403 163.88)",
+          "oklch(0.4929 0.0403 163.88)",
+          "oklch(0.6071 0.0403 163.88)",
+          "oklch(0.7214 0.0403 163.88)",
+          "oklch(0.8357 0.0403 163.88)",
+          "oklch(0.9500 0.0403 163.88)"
+        ]
+      },
+      "live-green": {
+        "role": "tertiary",
+        "displayName": "Live Green",
+        "canonical": "#67d5a5",
+        "tonalRamp": [
+          "oklch(0.1500 0.1238 162.87)",
+          "oklch(0.2643 0.1238 162.87)",
+          "oklch(0.3786 0.1238 162.87)",
+          "oklch(0.4929 0.1238 162.87)",
+          "oklch(0.6071 0.1238 162.87)",
+          "oklch(0.7214 0.1238 162.87)",
+          "oklch(0.8357 0.1238 162.87)",
+          "oklch(0.9500 0.1238 162.87)"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Error Red",
+        "canonical": "#a12b2b",
+        "tonalRamp": [
+          "oklch(0.1500 0.1545 25.30)",
+          "oklch(0.2643 0.1545 25.30)",
+          "oklch(0.3786 0.1545 25.30)",
+          "oklch(0.4929 0.1545 25.30)",
+          "oklch(0.6071 0.1545 25.30)",
+          "oklch(0.7214 0.1545 25.30)",
+          "oklch(0.8357 0.1545 25.30)",
+          "oklch(0.9500 0.1545 25.30)"
+        ]
+      },
+      "red-soft": {
+        "role": "tertiary",
+        "displayName": "Error Red Soft",
+        "canonical": "#fdecec",
+        "tonalRamp": [
+          "oklch(0.1500 0.0185 17.48)",
+          "oklch(0.2643 0.0185 17.48)",
+          "oklch(0.3786 0.0185 17.48)",
+          "oklch(0.4929 0.0185 17.48)",
+          "oklch(0.6071 0.0185 17.48)",
+          "oklch(0.7214 0.0185 17.48)",
+          "oklch(0.8357 0.0185 17.48)",
+          "oklch(0.9500 0.0185 17.48)"
+        ]
+      },
+      "red-border": {
+        "role": "tertiary",
+        "displayName": "Error Red Border",
+        "canonical": "#edc2c2",
+        "tonalRamp": [
+          "oklch(0.1500 0.0493 18.16)",
+          "oklch(0.2643 0.0493 18.16)",
+          "oklch(0.3786 0.0493 18.16)",
+          "oklch(0.4929 0.0493 18.16)",
+          "oklch(0.6071 0.0493 18.16)",
+          "oklch(0.7214 0.0493 18.16)",
+          "oklch(0.8357 0.0493 18.16)",
+          "oklch(0.9500 0.0493 18.16)"
+        ]
+      },
+      "track-violet": {
+        "role": "tertiary",
+        "displayName": "Track Violet",
+        "canonical": "#7c3aed",
+        "tonalRamp": [
+          "oklch(0.1500 0.2466 293.01)",
+          "oklch(0.2643 0.2466 293.01)",
+          "oklch(0.3786 0.2466 293.01)",
+          "oklch(0.4929 0.2466 293.01)",
+          "oklch(0.6071 0.2466 293.01)",
+          "oklch(0.7214 0.2466 293.01)",
+          "oklch(0.8357 0.2466 293.01)",
+          "oklch(0.9500 0.2466 293.01)"
+        ]
+      },
+      "track-teal": {
+        "role": "tertiary",
+        "displayName": "Track Teal",
+        "canonical": "#0f7490",
+        "tonalRamp": [
+          "oklch(0.1500 0.0934 223.20)",
+          "oklch(0.2643 0.0934 223.20)",
+          "oklch(0.3786 0.0934 223.20)",
+          "oklch(0.4929 0.0934 223.20)",
+          "oklch(0.6071 0.0934 223.20)",
+          "oklch(0.7214 0.0934 223.20)",
+          "oklch(0.8357 0.0934 223.20)",
+          "oklch(0.9500 0.0934 223.20)"
+        ]
+      },
+      "track-rose": {
+        "role": "tertiary",
+        "displayName": "Track Rose",
+        "canonical": "#be365f",
+        "tonalRamp": [
+          "oklch(0.1500 0.1737 7.01)",
+          "oklch(0.2643 0.1737 7.01)",
+          "oklch(0.3786 0.1737 7.01)",
+          "oklch(0.4929 0.1737 7.01)",
+          "oklch(0.6071 0.1737 7.01)",
+          "oklch(0.7214 0.1737 7.01)",
+          "oklch(0.8357 0.1737 7.01)",
+          "oklch(0.9500 0.1737 7.01)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Run title with a 22ch cap and fluid 22–28px size."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "17px headings for the evidence panels."
+      },
+      "state-title": {
+        "displayName": "State Title",
+        "purpose": "24px loading, empty, and fatal-error headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default 14px interface copy and control labels."
+      },
+      "compact": {
+        "displayName": "Compact",
+        "purpose": "12.5px notes, summaries, empty-row copy, and toast copy."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "14px 650-weight primary buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "11px 700-weight status badges and uppercase workspace label."
+      },
+      "stage": {
+        "displayName": "Stage",
+        "purpose": "11px 650-weight pipeline labels."
+      },
+      "product-label": {
+        "displayName": "Product Label",
+        "purpose": "13px 700-weight Pawmusic Live wordmark."
+      },
+      "workspace-label": {
+        "displayName": "Workspace Label",
+        "purpose": "11px 700-weight uppercase workspace caption with 0.08em tracking."
+      },
+      "mono": {
+        "displayName": "Mono Evidence",
+        "purpose": "11px counts, score values, times, track statistics, and paths with tabular numerals where numeric."
+      }
+    },
+    "shadows": [
+      {
+        "name": "toast-shadow",
+        "value": "0 10px 30px rgb(24 33 43 / 8%)",
+        "purpose": "Graphite toast elevation."
+      },
+      {
+        "name": "action-bar-shadow",
+        "value": "0 -8px 24px rgb(24 33 43 / 4%)",
+        "purpose": "Separates the bottom action frame from scrolling evidence."
+      },
+      {
+        "name": "seek-thumb-shadow",
+        "value": "0 1px 4px rgb(24 33 43 / 22%)",
+        "purpose": "Gives the range thumb a small physical edge."
+      },
+      {
+        "name": "active-stage-halo",
+        "value": "0 0 0 4px rgb(255 171 102 / 12%)",
+        "purpose": "Emphasizes the active pipeline marker."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reduced-motion-override",
+        "value": "scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important",
+        "purpose": "Collapses motion when reduced motion is requested; the shipped stylesheet authors no baseline transitions or animations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-width",
+        "value": "430px"
+      },
+      {
+        "name": "min-width",
+        "value": "481px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "primary-button",
+      "description": "Cobalt project-folder action with a 40px minimum height, 9px corners, and an inline folder icon.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 7.5h7l2 2h9v9H3zM3 7.5V5h7l2 2h9v3\"/></svg><span>Open project</span></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--cobalt);border-radius:9px;background:var(--cobalt);color:#fff;font-family:var(--font-sans);font-size:14px;font-weight:650;line-height:1.45;cursor:pointer}.ds-btn-primary svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-btn-primary:hover:not(:disabled){background:var(--cobalt-dark);border-color:var(--cobalt-dark)}.ds-btn-primary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.ds-btn-primary:disabled{cursor:not-allowed;opacity:.48}@media(max-width:430px){.ds-btn-primary{padding:0 12px}}"
+    },
+    {
+      "name": "Header Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Transparent 36px refresh control on the graphite transport header, with hover, focus, and disabled states.",
+      "html": "<div class=\"ds-icon-button-header\"><button class=\"ds-icon-button\" type=\"button\" aria-label=\"Refresh Pawmusic state\" title=\"Refresh state\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7\"/></svg></button></div>",
+      "css": ".ds-icon-button-header{display:flex;justify-content:flex-end;padding:14px 18px;background:var(--header)}.ds-icon-button{width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid #435160;border-radius:9px;background:transparent;color:#f7f9fc;font-family:var(--font-sans);cursor:pointer}.ds-icon-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-icon-button:hover:not(:disabled){background:#273441;border-color:#718196}.ds-icon-button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.ds-icon-button:disabled{cursor:not-allowed;opacity:.48}"
+    },
+    {
+      "name": "Pipeline Navigation",
+      "kind": "nav",
+      "refersTo": "pipeline-stage",
+      "description": "Five-column Draft, Judge, Export, MIDI, and Render path with pending, active, and complete states on graphite.",
+      "html": "<nav class=\"ds-pipeline\" aria-label=\"Pawmusic run stages\"><ol><li class=\"ds-stage\" data-state=\"complete\"><span class=\"ds-stage-marker\" aria-hidden=\"true\"></span><span>Draft</span></li><li class=\"ds-stage\" data-state=\"complete\"><span class=\"ds-stage-marker\" aria-hidden=\"true\"></span><span>Judge</span></li><li class=\"ds-stage\" data-state=\"complete\"><span class=\"ds-stage-marker\" aria-hidden=\"true\"></span><span>Export</span></li><li class=\"ds-stage\" data-state=\"active\"><span class=\"ds-stage-marker\" aria-hidden=\"true\"></span><span>MIDI</span></li><li class=\"ds-stage\" data-state=\"pending\"><span class=\"ds-stage-marker\" aria-hidden=\"true\"></span><span>Render</span></li></ol></nav>",
+      "css": ".ds-pipeline{padding:14px 18px 13px;background:var(--header);color:#f7f9fc;border-bottom:3px solid var(--cobalt);font-family:var(--font-sans)}.ds-pipeline ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0;padding:0;list-style:none}.ds-stage{display:flex;align-items:center;gap:6px;min-width:0;padding-top:10px;border-top:2px solid #465363;color:#9eabb9;font-size:11px;font-weight:650;line-height:1.45}.ds-stage-marker{width:7px;height:7px;border-radius:50%;background:#657386}.ds-stage[data-state=active]{border-color:#ffab66;color:#fff}.ds-stage[data-state=active] .ds-stage-marker{background:#ffab66;box-shadow:0 0 0 4px rgb(255 171 102 / 12%)}.ds-stage[data-state=complete]{border-color:#67d5a5;color:#eafff5}.ds-stage[data-state=complete] .ds-stage-marker{background:#67d5a5}"
+    },
+    {
+      "name": "Audio Transport",
+      "kind": "input",
+      "refersTo": "audio-player",
+      "description": "Original-draft transport with a circular play control, native seek range, monospace time, and responsive row layout.",
+      "html": "<article class=\"ds-audio-player\"><div class=\"ds-audio-label-row\"><h3 class=\"ds-audio-title\">Original draft</h3><span class=\"ds-audio-kind\">Original audio</span></div><div class=\"ds-transport-row\"><button class=\"ds-play-button\" type=\"button\" aria-label=\"Play original draft\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\" fill=\"currentColor\" stroke=\"none\"/></svg></button><input class=\"ds-seek\" type=\"range\" min=\"0\" max=\"1000\" value=\"350\" step=\"1\" aria-label=\"Seek original draft\"><span class=\"ds-time\">0:00 / 0:02</span></div><p class=\"ds-audio-error\" role=\"status\" hidden></p></article>",
+      "css": ".ds-audio-player{padding:10px 12px 9px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.45}.ds-audio-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}.ds-audio-title{margin:0;font-size:13px}.ds-audio-kind{color:var(--muted);font-family:var(--font-mono);font-size:11px}.ds-transport-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:11px}.ds-play-button{width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--cobalt);color:#fff;cursor:pointer}.ds-play-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-play-button:hover:not(:disabled){background:var(--cobalt-dark)}.ds-play-button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.ds-play-button:disabled{cursor:not-allowed;opacity:.48}.ds-seek{width:100%;height:18px;margin:0;appearance:none;background:transparent;cursor:pointer}.ds-seek::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:var(--line)}.ds-seek::-webkit-slider-thumb{width:13px;height:13px;margin-top:-4.5px;appearance:none;border:2px solid var(--surface);border-radius:50%;background:var(--cobalt);box-shadow:0 1px 4px rgb(24 33 43 / 22%)}.ds-seek::-moz-range-track{height:4px;border-radius:999px;background:var(--line)}.ds-seek::-moz-range-progress{height:4px;border-radius:999px;background:var(--cobalt)}.ds-seek::-moz-range-thumb{width:11px;height:11px;border:2px solid var(--surface);border-radius:50%;background:var(--cobalt);box-shadow:0 1px 4px rgb(24 33 43 / 22%)}.ds-seek:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.ds-seek:disabled{cursor:not-allowed}.ds-time{min-width:78px;color:var(--muted);font-family:var(--font-mono);font-size:11px;font-variant-numeric:tabular-nums;text-align:right}.ds-audio-error{margin:9px 0 0;color:var(--red);font-size:12px}@media(min-width:481px){.ds-audio-label-row{align-items:flex-start;flex-direction:column;gap:2px}.ds-transport-row{grid-template-columns:36px minmax(0,1fr)}.ds-time{grid-column:2;text-align:left}}@media(max-width:430px){.ds-audio-label-row{align-items:flex-start;flex-direction:column;gap:2px}.ds-transport-row{grid-template-columns:36px minmax(0,1fr)}.ds-time{grid-column:2;text-align:left}}"
+    },
+    {
+      "name": "Ruled Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Square-edged white evidence panel separated by a thin bottom rule, with a compact section heading and count.",
+      "html": "<section class=\"ds-panel\" aria-labelledby=\"ds-panel-title\"><div class=\"ds-panel-heading\"><div><h2 id=\"ds-panel-title\" class=\"ds-panel-title\">Judged rounds</h2><p class=\"ds-panel-note\">Scores and revision requests from the music judge.</p></div><span class=\"ds-count-label\">1 round</span></div></section>",
+      "css": ".ds-panel{padding:17px 20px;border-bottom:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.45}.ds-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:11px}.ds-panel-title{margin:0;font-size:17px;font-weight:700;line-height:1.2;letter-spacing:-.015em}.ds-panel-note{margin:5px 0 0;color:var(--muted);font-size:12.5px}.ds-count-label{flex:0 0 auto;color:var(--muted);font-family:var(--font-mono);font-size:11px;font-variant-numeric:tabular-nums}@media(max-width:430px){.ds-panel{padding:17px 16px}}"
+    },
+    {
+      "name": "Judged Round Ledger Row",
+      "kind": "custom",
+      "refersTo": "round-row",
+      "description": "Ruled round entry combining a text status badge, score chips, summary, and keyboard-focusable Top fixes disclosure.",
+      "html": "<article class=\"ds-round-item\"><div class=\"ds-round-heading\"><h3 class=\"ds-round-title\">Round 1</h3><span class=\"ds-status-badge\" data-tone=\"warn\">Revision requested</span></div><div class=\"ds-score-row\"><span class=\"ds-score-chip\">Melody <strong>7</strong></span><span class=\"ds-score-chip\">Arrangement <strong>8</strong></span><span class=\"ds-score-chip\">Mix <strong>7</strong></span><span class=\"ds-score-chip\">Fit To Brief <strong>8</strong></span></div><p class=\"ds-round-summary\">The draft has a clear late-night mood. The next pass should warm the keys, anchor the low end, and loosen the drum timing.</p><details class=\"ds-detail-disclosure\"><summary class=\"ds-disclosure-summary\">Top fixes</summary><ul class=\"ds-fix-list\"><li>Warm the keys.</li><li>Anchor the low end.</li><li>Loosen the drum timing.</li></ul></details></article>",
+      "css": ".ds-round-item{padding:11px 0;border-top:1px solid var(--line);color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.45}.ds-round-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.ds-round-title{margin:0;font-size:13px}.ds-status-badge{display:inline-flex;align-items:center;min-height:23px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:#f7f9fb;color:var(--muted);font-size:11px;font-weight:700;white-space:nowrap}.ds-status-badge[data-tone=good]{border-color:#bfdfcf;background:var(--green-soft);color:var(--green)}.ds-status-badge[data-tone=warn]{border-color:#f0d0a8;background:var(--orange-soft);color:var(--orange)}.ds-score-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.ds-score-chip{display:inline-flex;align-items:baseline;gap:5px;padding:4px 7px;border:1px solid #d4def7;border-radius:7px;background:var(--cobalt-soft);color:var(--cobalt-dark);font-size:11px}.ds-score-chip strong{font-family:var(--font-mono);font-size:11px;font-variant-numeric:tabular-nums}.ds-round-summary{margin:7px 0 0;color:var(--ink);font-size:12.5px}.ds-detail-disclosure{margin-top:12px;border-top:1px solid var(--line)}.ds-disclosure-summary{padding:10px 0 0;color:var(--cobalt-dark);font-size:12px;font-weight:650;cursor:pointer}.ds-disclosure-summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.ds-fix-list{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12px}.ds-fix-list li+li{margin-top:4px}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Pill-shaped text status in neutral, good, and warning tones; color never carries the status alone.",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-status-badge\">In progress</span><span class=\"ds-status-badge\" data-tone=\"good\">Satisfied</span><span class=\"ds-status-badge\" data-tone=\"warn\">Revision requested</span></div>",
+      "css": ".ds-badge-row{display:flex;flex-wrap:wrap;gap:7px;font-family:var(--font-sans)}.ds-status-badge{display:inline-flex;align-items:center;min-height:23px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:#f7f9fb;color:var(--muted);font-size:11px;font-weight:700;line-height:1.45;white-space:nowrap}.ds-status-badge[data-tone=good]{border-color:#bfdfcf;background:var(--green-soft);color:var(--green)}.ds-status-badge[data-tone=warn]{border-color:#f0d0a8;background:var(--orange-soft);color:var(--orange)}"
+    },
+    {
+      "name": "MIDI Track Lane",
+      "kind": "custom",
+      "refersTo": "track-row",
+      "description": "Ruled three-column track row with an indexed accent dot, truncated mono metadata, and right-aligned note/mix statistics.",
+      "html": "<ul class=\"ds-track-list\"><li class=\"ds-track-row\"><span class=\"ds-track-dot\" aria-hidden=\"true\"></span><div class=\"ds-track-name\"><strong>Brush drums</strong><span>Drums · drumkit · ch 10</span></div><div class=\"ds-track-stats\"><strong>3 notes</strong><span>-8 dB · pan 0</span></div></li><li class=\"ds-track-row\"><span class=\"ds-track-dot ds-track-dot-violet\" aria-hidden=\"true\"></span><div class=\"ds-track-name\"><strong>Warm keys</strong><span>Keys · electric piano · ch 3</span></div><div class=\"ds-track-stats\"><strong>42 notes</strong><span>-6 dB · pan -0.2</span></div></li></ul>",
+      "css": ".ds-track-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);font-family:var(--font-sans)}.ds-track-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink)}.ds-track-dot{width:8px;height:8px;border-radius:2px;background:var(--cobalt)}.ds-track-dot-violet{background:#7c3aed}.ds-track-name{min-width:0}.ds-track-name strong{display:block;overflow:hidden;font-size:12.5px;text-overflow:ellipsis;white-space:nowrap}.ds-track-name span{display:block;overflow:hidden;margin-top:2px;color:var(--muted);font-family:var(--font-mono);font-size:11px;text-overflow:ellipsis;white-space:nowrap}.ds-track-stats{color:var(--muted);font-family:var(--font-mono);font-size:11px;font-variant-numeric:tabular-nums;text-align:right}.ds-track-stats strong{display:block;color:var(--ink);font-size:11px}"
+    },
+    {
+      "name": "Session Path Row",
+      "kind": "custom",
+      "refersTo": "path-row",
+      "description": "Compact label/value row for local artifact paths, with a narrower label column at 430px and below.",
+      "html": "<dl class=\"ds-path-list\"><div class=\"ds-path-row\"><dt class=\"ds-path-label\">Run result</dt><dd class=\"ds-path-value\" title=\"F:\\Projects\\pawmusic-agent\\runs\\demo\\result.json\">F:\\Projects\\pawmusic-agent\\runs\\demo\\result.json</dd></div><div class=\"ds-path-row\"><dt class=\"ds-path-label\">Pawmusic project</dt><dd class=\"ds-path-value\" title=\"F:\\Projects\\pawmusic-agent\\runs\\demo\\project\">F:\\Projects\\pawmusic-agent\\runs\\demo\\project</dd></div></dl>",
+      "css": ".ds-path-list{margin:0;font-family:var(--font-sans)}.ds-path-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}.ds-path-row:first-child{border-top:0;padding-top:0}.ds-path-label{color:var(--muted);font-size:11px}.ds-path-value{min-width:0;margin:0;color:var(--ink);font-family:var(--font-mono);font-size:11px;overflow-wrap:anywhere}@media(max-width:430px){.ds-path-row{grid-template-columns:78px minmax(0,1fr)}}"
+    },
+    {
+      "name": "Error Banner",
+      "kind": "custom",
+      "refersTo": "error-banner",
+      "description": "Red-soft alert with an inline warning icon, direct problem copy, and the shared 12px evidence radius.",
+      "html": "<div class=\"ds-error-banner\" role=\"alert\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3 2.8 20h18.4zM12 9v5m0 3v.5\"/></svg><div><strong class=\"ds-error-title\">Live state needs attention</strong><p class=\"ds-error-message\">The local run artifacts could not be read.</p></div></div>",
+      "css": ".ds-error-banner{display:flex;gap:12px;margin:16px 20px 0;padding:13px 14px;border:1px solid #edc2c2;border-radius:12px;background:var(--red-soft);color:var(--red);font-family:var(--font-sans);font-size:14px;line-height:1.45}.ds-error-banner svg{width:20px;height:20px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-error-title{font-size:13px}.ds-error-message{margin:3px 0 0;font-size:12.5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Live Session Sheet",
+    "overview": "Pawmusic Live is a narrow Operate surface for monitoring a local music run beside Step Code chat. Its visual world is a live session sheet: cool paper and white evidence fields, graphite header ink, cobalt actions, and signal-orange attention. The interface keeps the current stage, audio, judged rounds, MIDI tracks, and project action in one scrolling column rather than a dashboard card grid.\n\nDensity comes from ruled rows, thin dividers, compact tabular values, and a fixed header/action frame. Depth is tonal and structural, not glassy or gradient-based. Status is written as text as well as color, and the shipped CSS authors no transitions or animations.",
+    "keyCharacteristics": [
+      "Cool paper and white surfaces under a graphite transport header.",
+      "Cobalt for primary actions, playback, score data, and the header rule.",
+      "Signal orange for focus, active stages, and warnings; green for complete or satisfied states; red for errors.",
+      "Ruled rows and compact monospace, tabular-numeral evidence.",
+      "12px evidence corners with 9px controls and 7px score chips.",
+      "Authored inline SVG transport and status icons; no gradients or glass.",
+      "A single-column companion with two-up audio transports at 481px and wider."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Cobalt marks actionable controls and score data; orange marks active/warning/focus states; green marks complete or satisfied states; red marks failures. Every status color is paired with text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Evidence Rule",
+        "body": "Use the mono stack and tabular numerals for times, counts, scores, track statistics, and paths; keep explanatory copy in the sans stack.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Evidence Rule",
+        "body": "Use surface tone and 1px rules for separation; reserve shadows for the toast, action bar, seek thumb, and active-stage halo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the graphite transport header, five-stage pipeline, and bottom action bar in the app-shell grid while only the main evidence column scrolls.",
+      "Do use the shipped font stacks: \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif for UI copy and \"Cascadia Code\", \"SFMono-Regular\", Consolas, monospace for tabular evidence.",
+      "Do use 12px corners for audio players and alerts; 9px for buttons and toasts; 7px for score chips.",
+      "Do pair every status color with its text label, and preserve the 3px signal-orange focus ring with 3px offset.",
+      "Do keep audio side by side only at 481px and wider; retain the single-column transport at 430px and narrower."
+    ],
+    "donts": [
+      "Don't add gradients, glass, backdrop blur, or decorative motion; the shipped surface uses none.",
+      "Don't replace ruled rows and compact tabular data with a generic dashboard card grid.",
+      "Don't use cobalt for warning or error states; orange and red already carry those roles.",
+      "Don't imply progress, scores, tracks, or audio before the corresponding artifacts exist.",
+      "Don't use color alone to convey stage, connection, or status."
+    ]
+  }
+}

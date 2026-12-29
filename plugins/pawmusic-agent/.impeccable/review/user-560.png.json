@@ -1,0 +1,26 @@
+{
+  "artifact": "plugins/pawmusic-agent/.impeccable/review/user-560.png",
+  "fixture": ".pawstack-tmp/live-ui-fixture",
+  "viewport": {
+    "width": 560,
+    "height": 920
+  },
+  "capturedAt": "2026-12-29T22:18:09.083Z",
+  "renderer": "Playwright Chromium 159.0.0.0",
+  "captureServer": "StepCode Playwright MCP",
+  "scale": "css",
+  "note": "Completed replay, top of scroll area.",
+  "pngSha256": "4e06b8d83478c2d04007a0d88d31b399041cbebc44be914775ca13c5b85b81d9",
+  "codeSha256": {
+    "plugins/pawmusic-agent/ui/index.html": "b959ed518b48e54b6dccd21b8d750925868711d95c2807bf8893c0e46b29db12",
+    "plugins/pawmusic-agent/ui/styles.css": "6ffea5d8ee2531f42b3ebce3f7543d2091abe8ced07c74276c93b50161516454",
+    "plugins/pawmusic-agent/ui/app.js": "6607dd2e6d0ec20a459ef5f0cb81bc036096ce9f4048bc8fbe08e199599072e1",
+    "plugins/pawmusic-agent/ui/pipeline.js": "2d4e355ab9a444ed98e3f23372e2da9df2e0ea598c8b6f01576673850af05799",
+    "plugins/pawmusic-agent/server/state.mjs": "a8216413d790721a27162bfbba3ef23c9edbdd5bb737664a3b5f818836fbd6d0",
+    "plugins/pawmusic-agent/server/live-server.mjs": "f7c3d40ff342a9ed22301ccbb2688dea7ca1b8ce32ef4b20f47f62f128e7fd63",
+    "plugins/pawmusic-agent/server/mcp-server.mjs": "23fc5a4a68f6517d2d1955bbf57886d9594fd1e036ba2fd3c92fa7b255a33351",
+    "plugins/pawmusic-agent/server/window.mjs": "e25e5cfb3fcc42c71cc73f6805a4a480646bcc51f2d6ef8326b9146c5094d0f2",
+    "plugins/pawmusic-agent/server/process.mjs": "059bf83c597404998ad6ecb5b46b4a2cfc0660bdb7daa9803fa20cd2474467c9",
+    "plugins/pawmusic-agent/server/position-window.ps1": "17a50d1b9618e5c540b8b9923f0b78ce2a7eac1f0228443551c57219b9c43936"
+  }
+}

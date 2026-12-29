@@ -11,6 +11,7 @@
     "dist",
     "fixtures",
     "plugins",
+    "scripts",
     "README.md",
     "docs"
   ],
@@ -19,6 +20,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
     "test": "tsx --test tests/*.test.ts tests/**/*.test.ts",
     "check": "npm run typecheck && npm test",
+    "package:plugin": "python scripts/package-plugin.py",
+    "verify:plugin": "python scripts/package-plugin.py --check",
+    "verify:review": "node scripts/verify-review-provenance.mjs",
     "demo": "tsx src/cli.ts demo"
   },
   "engines": {
