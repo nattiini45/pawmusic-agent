@@ -117,6 +117,26 @@ Next:
 
 Implement the realtime stretch only if a supported route appears; otherwise keep the documented blocker.
 
+## Step 6 — Realtime stretch
+
+**Status:** Complete — blocked by model reachability
+
+Evidence:
+
+- `stepaudio-3-realtime` returned `404 model_invalid` through the allowed Step Code CLI route.
+- The declarative plugin API has no supported subscription model-call interface.
+- The project will not use an API key or direct StepFun HTTP calls to bypass the blocker.
+
+Works:
+
+- Added ADR-011 documenting the concrete blocker and the future capability boundary.
+- Added a regression test asserting `capabilities.realtime` is false on CLI, plugin, and replay bridges.
+- Kept the core loop, replay demo, and Pawmusic export fully usable without realtime.
+
+Next:
+
+Run final validation, independent deepseek-flash review, README/sample-run polish, and the final stacked draft PR.
+
 ## Current blocker
 
 The subscription's Step Code CLI path reaches Step 5 and StepAudio 3 Chat, but not the music, TTS, ASR Max, Gen, or Realtime endpoints. The project will not use an API key or direct StepFun HTTP calls to work around this. The core loop and Pawmusic export will be completed and validated with recorded transcripts and a labeled demo draft.
