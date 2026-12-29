@@ -6,16 +6,20 @@ import test from "node:test";
 import { parseCliArgs, runCli } from "../src/cli.ts";
 
 test("parseCliArgs handles commands, flags, and invalid values", () => {
-  assert.deepEqual(parseCliArgs(["demo", "--idea", "rainy", "--output", "out"]), {
+  assert.deepEqual(parseCliArgs(["demo", "--idea", "rainy", "--output", "out", "--max-rounds", "2"]), {
     command: "demo",
     bridge: "replay",
     outputRoot: "out",
     idea: "rainy",
+    maxRounds: 2,
   });
-  assert.equal(parseCliArgs(["demo"]).outputRoot, ".");
+  assert.equal(parseCliArgs(["demo"]).idea, "lo-fi intro, sadder chorus");
+  assert.equal(parseCliArgs(["run"]).bridge, "cli");
+  assert.equal(parseCliArgs(["run", "--audio", "idea.wav"]).audioPath, "idea.wav");
   assert.equal(parseCliArgs(["--version"]).command, "version");
   assert.throws(() => parseCliArgs(["demo", "--bridge", "other"]), /Unsupported bridge/u);
   assert.throws(() => parseCliArgs(["demo", "--output"]), /requires a value/u);
+  assert.throws(() => parseCliArgs(["run", "--max-rounds", "x"]), /must be an integer/u);
 });
 
 test("demo command writes a replay result without subscription calls", async (t) => {
@@ -24,12 +28,16 @@ test("demo command writes a replay result without subscription calls", async (t)
   const result = (await runCli(["demo", "--output", root, "--idea", "lo-fi intro"])) as {
     notice: string;
     runDir: string;
-    brief: { title: string };
-    judgement: { scores: { melody: number } };
+    rounds: Array<{ round: number; speech: { status: string } }>;
+    finalBrief: { title: string };
+    finalJudgement: { scores: { melody: number } };
   };
   assert.match(result.notice, /not StepAudio 3 Music/u);
-  assert.equal(result.brief.title, "After the Rain");
-  assert.equal(result.judgement.scores.melody, 3);
-  const saved = JSON.parse(await readFile(path.join(result.runDir, "demo-result.json"), "utf8"));
-  assert.equal(saved.brief.title, "After the Rain");
+  assert.equal(result.finalBrief.title, "Rainy Window");
+  assert.equal(result.finalJudgement.scores.melody, 3);
+  assert.equal(result.rounds.length, 3);
+  assert.ok(result.rounds.every((round) => round.speech.status === "unsupported"));
+  const saved = JSON.parse(await readFile(path.join(result.runDir, "result.json"), "utf8"));
+  assert.equal(saved.finalBrief.title, "Rainy Window");
+  assert.equal(saved.rounds.length, 3);
 });
