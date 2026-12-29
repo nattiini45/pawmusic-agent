@@ -137,6 +137,34 @@ Next:
 
 Run final validation, independent deepseek-flash review, README/sample-run polish, and the final stacked draft PR.
 
+## Step 7 — Final validation
+
+**Status:** Complete
+
+Works:
+
+- `npm run check` passes: typecheck plus 40 tests.
+- `npm run build` passes.
+- The compiled CLI reports version `0.1.0` and the expected live bridge capabilities.
+- The compiled package exports `CliBridge`, `PluginBridge`, `ReplayBridge`, `runMusicLoop`, and `exportPawmusicProject`.
+- The compiled audio extension resolves to `dist/bridges/stepcode-audio-extension.js`.
+- `npm run demo` completes three replay rounds and exports a Pawmusic project.
+- The compiled CLI demo completes a one-round replay export.
+- Both demo projects load with the real Pawmusic engine; `recordings.problems` reports no missing or changed files.
+- The independent deepseek-flash review found four issues; all four are fixed with regression tests: audio demo input, reserved track ids, revision capability preflight, and MIDI pluck tuning.
+- A second deepseek-flash verification confirmed each fix fails on the pre-fix source and passes on the fixed source; no concrete remaining issue was found in the remediation diff.
+- A compiled `demo --audio` run now completes and exports a Pawmusic project.
+- A project containing a `__proto__` audio track and a tuned MIDI pluck track loads with the real Pawmusic engine.
+- `npm pack --dry-run` includes the built CLI, fixtures, docs, sample run, and plugin source.
+- `npm ci --dry-run` confirms the lockfile is consistent.
+- Relative Markdown links resolve across the README, docs, and plugin files.
+- One short live StepAudio 3 Chat judge smoke through the compiled `CliBridge` returned valid scores and three fixes for the 12-second demo WAV.
+- The Pawstack pre-pr gate passes.
+
+Next:
+
+None. The final stacked draft PR is ready.
+
 ## Current blocker
 
-The subscription's Step Code CLI path reaches Step 5 and StepAudio 3 Chat, but not the music, TTS, ASR Max, Gen, or Realtime endpoints. The project will not use an API key or direct StepFun HTTP calls to work around this. The core loop and Pawmusic export will be completed and validated with recorded transcripts and a labeled demo draft.
+The subscription's Step Code CLI path reaches Step 5 and StepAudio 3 Chat, but not the music, TTS, ASR Max, Gen, or Realtime endpoints. The project will not use an API key or direct StepFun HTTP calls to work around this. The core loop and Pawmusic export have been completed and validated with recorded transcripts and a labeled demo draft.

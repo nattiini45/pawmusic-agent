@@ -32,6 +32,19 @@ class SpeakingBridge extends ReplayBridge {
   }
 }
 
+class NoReviseBridge extends ReplayBridge {
+  calls = 0;
+
+  override capabilities() {
+    return { ...super.capabilities(), revise: false };
+  }
+
+  override async plan(request: Parameters<ReplayBridge["plan"]>[0]) {
+    this.calls += 1;
+    return super.plan(request);
+  }
+}
+
 test("music loop runs three judged drafts and revises between rounds", async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "pawmusic-agent-"));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -115,4 +128,17 @@ test("music loop validates input and round limits before model calls", async () 
     runMusicLoop({ idea: "x", bridge: new PluginBridge(), outputRoot: "." }),
     UnsupportedCapabilityError,
   );
+});
+
+test("music loop preflights revision capability when multiple rounds are allowed", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "pawmusic-agent-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const bridge = new NoReviseBridge();
+  await assert.rejects(
+    runMusicLoop({ idea: "lo-fi", bridge, outputRoot: root, maxRounds: 2 }),
+    UnsupportedCapabilityError,
+  );
+  assert.equal(bridge.calls, 0);
+  const oneRound = await runMusicLoop({ idea: "lo-fi", bridge, outputRoot: root, maxRounds: 1 });
+  assert.equal(oneRound.rounds.length, 1);
 });
