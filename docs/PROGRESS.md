@@ -199,4 +199,38 @@ Next:
 
 ## Current status
 
-The live Step Plan path is implemented and verified end to end. The pilot used about US$0.24 of the approved US$50 cap. The remaining product defect is Music output headroom: the generated draft measured +0.2 dBFS true peak. Realtime and Gen remain out of scope for the current loop.
+The live Step Plan path is implemented and verified end to end. The pilot used about US$0.24 of the approved US$50 cap. Music output headroom remains a known defect: the generated draft measured +0.2 dBFS true peak. Realtime and Gen remain out of scope for the current loop.
+
+## Step 9 — MIDI recreation
+
+**Status:** Complete — functional live pilot passed; reconstruction quality not approved
+
+Works:
+
+- Added `src/core/midi.ts`, `src/core/midi-bridge.ts`, and `src/core/midi-prompts.ts` with bounded arrangement, analysis, and fidelity-judge contracts.
+- Added multi-audio Step Code extension support so Chat receives the original first and reconstruction second.
+- Added a Standard MIDI File writer and MIDI-only Pawmusic export with per-track engine, gain, and pan.
+- Added an external Pawmusic renderer with engine-local virtualenv detection and captured stderr.
+- Added `recreate` orchestration and CLI command with up to three Step 5 revision rounds.
+- Added replay fixtures and quota-free tests for validation, MIDI bytes, prompts, export timing, renderer behavior, extension order, and the full loop.
+- `npm run check` passes: typecheck plus 78 tests.
+- `npm run build` passes.
+- Real Pawmusic replay rendering completes two rounds without `PAWMUSIC_PYTHON`; song timing matches the arrangement and all generated MIDI validates with no hanging notes.
+
+Live pilot:
+
+- Input: 20-second, 48 kHz stereo excerpt from the 139.12-second Music draft, attenuated by 1.5 dB to avoid the source true-peak overshoot.
+- StepAudio 3 Chat analysed the excerpt; Step 5 planned six bars at 72 BPM; Pawmusic rendered four MIDI tracks.
+- Round 1 fidelity scores: 4/5/3/4/3/2. Round 2: 4/5/4/5/4/3. The judge did not mark the reconstruction satisfied.
+- Nine generated MIDI files passed Pawmusic `midi validate`; none had hanging notes.
+- Final render: 22.0 seconds including the engine's 2-second tail, -25.7 LUFS integrated, -10.2 dBFS true peak. The original excerpt is -16.0 LUFS and -1.5 dBFS true peak.
+- The pipeline is functionally verified, but timbre, loudness, and fidelity remain below the approval bar.
+- Direct plan-balance measurement was unavailable because `STEP_API_KEY` was unset in the shell; Step Code transcript usage and latencies were recorded instead.
+- Independent deepseek-flash review found eleven concrete issues; all were addressed with regression coverage for path traversal, credential isolation/redaction, preflight/retry behavior, revision context, MIDI overlaps, replay provenance, channel rules, CLI bridge validation, and audio ordering.
++ Independent deepseek-flash review found eleven concrete issues; all were addressed with regression coverage for path traversal, credential isolation/redaction, preflight/retry behavior, revision context, MIDI overlaps, replay provenance, channel rules, CLI bridge validation, and audio ordering. A second deepseek-flash review found no remaining blocking issue.
+
+Evidence: `docs/sample-midi-recreation-run.md`
+
+Next:
+
+- Improve reconstruction quality with better Pawmusic synth parameters, level matching, swing/humanisation, and texture support before calling the MIDI path production-ready.

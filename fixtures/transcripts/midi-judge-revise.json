@@ -1,0 +1,24 @@
+{
+  "judgement": {
+    "scores": {
+      "fidelity": 9,
+      "melody": 9,
+      "rhythm": 8,
+      "harmony": 9,
+      "arrangement": 8,
+      "timbre": 8
+    },
+    "top3Fixes": [
+      "Keep the current lead level.",
+      "Keep the snare pattern.",
+      "Keep the warmer pad envelope."
+    ]
+  },
+  "transcript": {
+    "model": "stepaudio-3-chat",
+    "latencyMs": 1000,
+    "prompt": "Replay revised reconstruction judgement",
+    "response": "Recorded revised judgement fixture",
+    "rawEvents": []
+  }
+}

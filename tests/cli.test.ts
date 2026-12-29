@@ -38,6 +38,42 @@ test("step-plan capabilities are inspectable without a key or network call", asy
   assert.equal(result.capabilities.realtime, false);
 });
 
+test("recreate command parses run, engine, bridge, and round options", async (t) => {
+  const previous = process.env.PAWMUSIC_ENGINE_DIR;
+  delete process.env.PAWMUSIC_ENGINE_DIR;
+  t.after(() => {
+    if (previous === undefined) delete process.env.PAWMUSIC_ENGINE_DIR;
+    else process.env.PAWMUSIC_ENGINE_DIR = previous;
+  });
+  assert.deepEqual(
+    parseCliArgs([
+      "recreate",
+      "--run-dir",
+      "runs/demo",
+      "--engine-dir",
+      "engine/Pawmusic",
+      "--bridge",
+      "replay",
+      "--max-rounds",
+      "2",
+    ]),
+    {
+      command: "recreate",
+      bridge: "replay",
+      outputRoot: ".",
+      runDir: "runs/demo",
+      engineDir: "engine/Pawmusic",
+      maxRounds: 2,
+    },
+  );
+  assert.throws(() => parseCliArgs(["recreate", "--engine-dir", "engine"]), /requires --run-dir/u);
+  assert.throws(() => parseCliArgs(["recreate", "--run-dir", "run"]), /requires --engine-dir/u);
+  assert.throws(
+    () => parseCliArgs(["recreate", "--run-dir", "run", "--engine-dir", "engine", "--bridge", "plugin"]),
+    /recreate supports only replay or cli/u,
+  );
+});
+
 test("demo command writes a replay result without subscription calls", async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "pawmusic-agent-"));
   t.after(() => rm(root, { recursive: true, force: true }));

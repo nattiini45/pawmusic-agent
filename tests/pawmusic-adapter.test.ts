@@ -110,6 +110,58 @@ test("Pawmusic adapter preserves reserved track ids as own properties", async (t
   assert.match(song.tracks.__proto__?.source ?? "", /^recordings\/__proto__-/u);
 });
 
+test("Pawmusic adapter writes MIDI-only projects with per-track engines and mix settings", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "pawmusic-agent-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const drums = path.join(root, "drums.mid");
+  const lead = path.join(root, "lead.mid");
+  await writeFile(drums, "drums-midi");
+  await writeFile(lead, "lead-midi");
+  const result = await exportPawmusicProject({
+    projectDir: path.join(root, "project"),
+    brief,
+    arrangement: { bpm: 96, bars: 6, timeSignature: [3, 4] },
+    draft: draft(path.join(root, "unused.wav"), {
+      midi: [
+        {
+          name: "drums",
+          path: drums,
+          engine: { type: "synth", name: "kit", preset: null, params: {} },
+          gainDb: -7,
+          pan: -0.1,
+        },
+        {
+          name: "lead",
+          path: lead,
+          engine: { type: "synth", name: "pluck", preset: null, params: { tuning: "tuned" } },
+          gainDb: -4,
+          pan: 0.2,
+        },
+      ],
+    }),
+    includeAudioFallback: false,
+  });
+  const song = await readJson<{
+    bpm: number;
+    bars: number;
+    time_signature: [number, number];
+    tracks: Record<string, { kind: string; engine: { name: string }; gain_db: number; pan: number }>;
+  }>(result.songPath);
+  assert.equal(song.bpm, 96);
+  assert.equal(song.bars, 6);
+  assert.deepEqual(song.time_signature, [3, 4]);
+  assert.deepEqual(result.tracks.sort(), ["drums", "lead"]);
+  assert.deepEqual(result.recordings, []);
+  assert.equal(result.midi.length, 2);
+  assert.equal(song.tracks.drums?.engine.name, "kit");
+  assert.equal(song.tracks.drums?.gain_db, -7);
+  assert.equal(song.tracks.drums?.pan, -0.1);
+  assert.equal(song.tracks.lead?.engine.name, "pluck");
+  assert.equal(song.tracks.lead?.gain_db, -4);
+  assert.equal(song.tracks.lead?.pan, 0.2);
+  assert.match(await readFile(result.memoryPath, "utf8"), /96 BPM, Am, 6 bars/u);
+});
+
 test("Pawmusic adapter refuses to overwrite a non-empty project directory", async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "pawmusic-agent-"));
   t.after(() => rm(root, { recursive: true, force: true }));

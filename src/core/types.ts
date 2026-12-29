@@ -31,10 +31,16 @@ export interface AudioAsset {
   path: string;
 }
 
+export interface MidiAsset extends AudioAsset {
+  engine?: Record<string, unknown>;
+  gainDb?: number;
+  pan?: number;
+}
+
 export interface MusicDraft {
   audioPath: string;
   stems: AudioAsset[];
-  midi: AudioAsset[];
+  midi: MidiAsset[];
   source: "live" | "demo";
   model: string;
   round: number;
