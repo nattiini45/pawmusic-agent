@@ -43,4 +43,5 @@ test("sha256File matches Node crypto and safeStem removes unsafe characters", as
   assert.equal(await sha256File(filePath), expected);
   assert.equal(safeStem("  Rainy / Window:  "), "Rainy-Window");
   assert.equal(safeStem("***"), "asset");
+  assert.equal(safeStem(".."), "asset");
 });
