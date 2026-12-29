@@ -36,7 +36,7 @@ export function safeStem(value: string): string {
   const safe = value
     .normalize("NFKD")
     .replace(/[^A-Za-z0-9._-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^[.-]+|[.-]+$/g, "")
     .slice(0, 80);
   return safe || "asset";
 }

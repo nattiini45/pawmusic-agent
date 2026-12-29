@@ -47,7 +47,26 @@ npm run build
 npm run demo -- --idea "lo-fi intro, sadder chorus"
 ```
 
-The demo runs three judged drafts, writes `runs/<timestamp>/result.json`, copies the local demo WAV for each round, and prints the replayed briefs, judgements, and summaries. It does not consume subscription quota and does not claim that StepAudio 3 Music generated the WAV.
+The demo runs three judged drafts, writes `runs/<timestamp>/result.json`, copies the local demo WAV for each round, exports `runs/<timestamp>/pawmusic/`, and prints the replayed briefs, judgements, summaries, and project path. It does not consume subscription quota and does not claim that StepAudio 3 Music generated the WAV.
+
+## Pawmusic export
+
+Each run exports a Pawmusic project containing:
+
+```text
+pawmusic/
+  song.json
+  memory.md
+  .gitignore
+  pawmusic-agent.json
+  midi/
+  stems/
+  takes/
+  renders/
+  recordings/
+```
+
+The adapter writes `schema_version: 1` and `sound: 3`. Stereo-only drafts become one `stem` track with `engine: {"type":"audio"}`; stems and MIDI become one track per asset. Audio is copied into `recordings/` with a content-hash filename, matching the engine's ingest convention. The exported demo project was loaded successfully with the real Pawmusic engine's `project.load_song`, with no missing or changed recordings.
 
 ## Run commands
 

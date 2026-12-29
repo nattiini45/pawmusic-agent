@@ -7,7 +7,9 @@ import { PluginBridge } from "./bridges/plugin.ts";
 import { ReplayBridge } from "./bridges/replay.ts";
 import type { StepCodeBridge } from "./core/bridge.ts";
 import { runMusicLoop } from "./core/loop.ts";
+import { writeJsonAtomic } from "./core/run-store.ts";
 import type { MusicRunResult } from "./core/types.ts";
+import { exportPawmusicProject } from "./pawmusic/adapter.ts";
 
 const VERSION = "0.1.0";
 const DEFAULT_IDEA = "lo-fi intro, sadder chorus";
@@ -121,14 +123,24 @@ export async function runCli(argv: string[]): Promise<unknown> {
     ...(options.idea ? { idea: options.idea } : {}),
     ...(options.audioPath ? { audioPath: options.audioPath } : {}),
   });
+  const finalRound = result.rounds.at(-1);
+  if (!finalRound) throw new Error("Music loop did not produce a final draft.");
+  const project = await exportPawmusicProject({
+    projectDir: path.join(result.runDir, "pawmusic"),
+    brief: result.finalBrief,
+    draft: finalRound.draft,
+    rounds: result.rounds,
+  });
+  const resultWithProject = { ...result, project };
+  await writeJsonAtomic(path.join(result.runDir, "result.json"), resultWithProject);
   if (options.command === "demo") {
     return {
       notice:
         "Replay demo: recorded Step 5 and StepAudio 3 Chat transcripts plus a local demo WAV, not StepAudio 3 Music output.",
-      ...result,
-    } satisfies MusicRunResult & { notice: string };
+      ...resultWithProject,
+    } satisfies MusicRunResult & { notice: string; project: typeof project };
   }
-  return result;
+  return resultWithProject;
 }
 
 async function main(): Promise<void> {
