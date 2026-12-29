@@ -1,0 +1,9 @@
+{
+  "id": "pawmusic-agent",
+  "name": "Pawmusic Agent",
+  "description": "Plan, judge, revise, and export Pawmusic projects through the Step Code CLI fallback.",
+  "version": "0.1.0",
+  "skills": [
+    "skills"
+  ]
+}

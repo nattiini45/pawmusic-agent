@@ -83,3 +83,12 @@ The CLI bridge launches `step` with argument arrays, captures JSONL, and extract
 Each implementation step gets a feature branch and a draft PR. The repository was empty, so the first pushed branch became the repository default branch and no `main` ref exists. Creating `main` would require pushing to `main`, which is forbidden.
 
 Branches are therefore stacked: each draft PR targets the previous step branch. The probe-step PR cannot be opened because there is no distinct base ref; this is recorded in `docs/PROGRESS.md`. The scaffold PR targets `probe/stepcode-pawmusic`.
+
+## ADR-009: Ship a declarative plugin launcher around the CLI bridge
+
+**Status:** Accepted
+**Date:** 2026-12-29
+
+The product remains plugin-first at the user interface layer. The plugin contributes a skill that instructs Step Code to run the `pawmusic-agent` CLI. It does not execute an entry script, call models itself, or handle credentials.
+
+This preserves the plugin experience without pretending the declarative plugin API has a subscription model-call interface. The CLI remains the only production model bridge until Step Code exposes a supported plugin API.
