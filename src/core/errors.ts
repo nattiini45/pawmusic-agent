@@ -30,3 +30,14 @@ export class StepCodeBridgeError extends PawmusicAgentError {
     this.stderr = stderr.trim();
   }
 }
+
+export class StepPlanAudioError extends PawmusicAgentError {
+  readonly code: string;
+  readonly status: number | null;
+
+  constructor(message: string, code: string, status: number | null = null, options?: ErrorOptions) {
+    super(message, options);
+    this.code = code;
+    this.status = status;
+  }
+}

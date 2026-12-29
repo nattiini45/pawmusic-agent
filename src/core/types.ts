@@ -118,4 +118,4 @@ export interface BridgeCapabilities {
   realtime: boolean;
 }
 
-export type BridgeKind = "cli" | "plugin" | "replay";
+export type BridgeKind = "cli" | "plugin" | "replay" | "step-plan";
