@@ -1,0 +1,72 @@
+{
+  "brief": {
+    "title": "After the Rain",
+    "genre": "lo-fi",
+    "mood": "sad, tender, introspective",
+    "bpm": 72,
+    "key": "A minor",
+    "instrumentation": [
+      "soft electric piano",
+      "muted acoustic guitar",
+      "warm bass",
+      "dusty drum loop",
+      "vinyl crackle"
+    ],
+    "structure": [
+      {
+        "name": "Intro",
+        "direction": "Lo-fi texture with soft keys, vinyl crackle, and a sparse beat."
+      },
+      {
+        "name": "Chorus",
+        "direction": "Introduce a sadder melody, warmer harmony, and a more emotional vocal tone."
+      }
+    ],
+    "durationSeconds": 30
+  },
+  "transcript": {
+    "model": "step-5",
+    "latencyMs": 0,
+    "prompt": "Create a concise song brief from this idea: \"lo-fi intro, sadder chorus\". Return JSON with keys title, genre, mood, bpm, key, instrumentation (array), structure (array of section objects with name and direction), duration_seconds. Keep duration_seconds <= 30 for this probe.",
+    "response": "{\n  \"title\": \"After the Rain\",\n  \"genre\": \"lo-fi\",\n  \"mood\": \"sad, tender, introspective\",\n  \"bpm\": 72,\n  \"key\": \"A minor\",\n  \"instrumentation\": [\n    \"soft electric piano\",\n    \"muted acoustic guitar\",\n    \"warm bass\",\n    \"dusty drum loop\",\n    \"vinyl crackle\"\n  ],\n  \"structure\": [\n    {\n      \"name\": \"Intro\",\n      \"direction\": \"Lo-fi texture with soft keys, vinyl crackle, and a sparse beat.\"\n    },\n    {\n      \"name\": \"Chorus\",\n      \"direction\": \"Introduce a sadder melody, warmer harmony, and a more emotional vocal tone.\"\n    }\n  ],\n  \"duration_seconds\": 30\n}",
+    "rawEvents": [
+      {
+        "type": "message_end",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"title\": \"After the Rain\",\n  \"genre\": \"lo-fi\",\n  \"mood\": \"sad, tender, introspective\",\n  \"bpm\": 72,\n  \"key\": \"A minor\",\n  \"instrumentation\": [\n    \"soft electric piano\",\n    \"muted acoustic guitar\",\n    \"warm bass\",\n    \"dusty drum loop\",\n    \"vinyl crackle\"\n  ],\n  \"structure\": [\n    {\n      \"name\": \"Intro\",\n      \"direction\": \"Lo-fi texture with soft keys, vinyl crackle, and a sparse beat.\"\n    },\n    {\n      \"name\": \"Chorus\",\n      \"direction\": \"Introduce a sadder melody, warmer harmony, and a more emotional vocal tone.\"\n    }\n  ],\n  \"duration_seconds\": 30\n}"
+            }
+          ],
+          "api": "openai-completions",
+          "provider": "step",
+          "model": "step-5",
+          "usage": {
+            "input": 1363,
+            "output": 173,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1536,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0
+            }
+          },
+          "stopReason": "stop",
+          "timestamp": 1798571398954,
+          "responseId": "0a715472292e1a4c400810be0332f389.01a2c335c1147a9889bb785d0d43b0cb",
+          "rawStopReason": "stop"
+        }
+      },
+      {
+        "type": "agent_settled"
+      }
+    ]
+  }
+}

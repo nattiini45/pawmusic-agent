@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import {
+  audioExtensionEnv,
+  audioMimeType,
+  buildStepArgs,
+  readAudioForExtension,
+} from "../src/bridges/stepcode-cli-utils.ts";
+
+test("buildStepArgs uses the non-interactive subscription route", () => {
+  const args = buildStepArgs({
+    model: "step-5",
+    systemPrompt: "Return JSON.",
+    promptFile: "C:/prompts/plan.txt",
+  });
+  assert.deepEqual(args.slice(0, 6), ["--provider", "step", "--model", "step-5", "--thinking", "off"]);
+  assert.ok(args.includes("--no-session"));
+  assert.ok(args.includes("--no-tools"));
+  assert.ok(args.includes("--mode"));
+  assert.ok(args.includes("--print"));
+  assert.equal(args.at(-1), "@C:/prompts/plan.txt");
+  assert.ok(!args.includes("-e"));
+});
+
+test("buildStepArgs adds the audio extension only for audio requests", () => {
+  const args = buildStepArgs({
+    model: "stepaudio-3-chat",
+    systemPrompt: "Judge.",
+    promptFile: "C:/prompts/judge.txt",
+    audioPath: "C:/audio/draft.wav",
+  });
+  const extensionIndex = args.indexOf("-e");
+  assert.ok(extensionIndex >= 0);
+  assert.match(args[extensionIndex + 1]!, /stepcode-audio-extension\.(?:ts|js)$/u);
+});
+
+test("audio helpers map MIME types, environment, and base64 data", async (t) => {
+  assert.equal(audioMimeType("draft.WAV"), "audio/wav");
+  assert.equal(audioMimeType("draft.mp3"), "audio/mpeg");
+  assert.equal(audioMimeType("draft.unknown"), "audio/wav");
+  const root = await mkdtemp(path.join(os.tmpdir(), "pawmusic-agent-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const audioPath = path.join(root, "draft.wav");
+  await writeFile(audioPath, Buffer.from([1, 2, 3]));
+  assert.equal(audioExtensionEnv(audioPath).PAWMUSIC_AUDIO_MIME, "audio/wav");
+  assert.deepEqual(await readAudioForExtension(audioPath), {
+    data: "AQID",
+    mimeType: "audio/wav",
+  });
+});
