@@ -55,6 +55,27 @@ Next:
 - Add the Pawmusic project adapter and validate its output against the real engine format.
 - Keep realtime documented as blocked unless a supported subscription route appears.
 
+## Step 3 — Core and bridge
+
+**Status:** Complete
+
+Works:
+
+- The core/bridge implementation from the scaffold is typechecked and covered by replay tests.
+- Added a declarative Step Code plugin launcher under `plugins/pawmusic-agent/` so the product remains plugin-first at the UI layer while model calls use the CLI fallback.
+- Added ADR-009 documenting the launcher boundary.
+- `npm run check` passes: typecheck plus 28 tests.
+- `npm run build` passes.
+- `npm pack --dry-run` confirms the plugin source and built CLI are included in the package.
+- Step Code parsed the skill file successfully with `--skill ... --help`.
+- Built and reopened `.pawstack-tmp/pawmusic-agent-0.1.0.zip`; stored names and CRCs match the three reviewed plugin files.
+
+Next:
+
+- Implement the Step Code-independent core loop and maximum-three-round revision policy.
+- Add the Pawmusic project adapter and validate its output against the real engine format.
+- Keep realtime documented as blocked unless a supported subscription route appears.
+
 ## Current blocker
 
 The subscription's Step Code CLI path reaches Step 5 and StepAudio 3 Chat, but not the music, TTS, ASR Max, Gen, or Realtime endpoints. The project will not use an API key or direct StepFun HTTP calls to work around this. The core loop and Pawmusic export will be completed and validated with recorded transcripts and a labeled demo draft.

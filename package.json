@@ -10,6 +10,7 @@
   "files": [
     "dist",
     "fixtures",
+    "plugins",
     "README.md",
     "docs"
   ],

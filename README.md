@@ -23,6 +23,10 @@ tests/          Quota-free unit and integration tests
 
 The core depends only on the `StepCodeBridge` interface. The production bridge launches the installed Step Code CLI with argument arrays, captures JSONL, and extracts the final assistant message. Audio judging uses the bundled `before_provider_request` extension to add an `input_audio` block without handling credentials.
 
+## Step Code plugin launcher
+
+The source under [plugins/pawmusic-agent](plugins/pawmusic-agent/step.plugin.json) exposes a Pawmusic Agent skill for Step Code Desktop. It is plugin-first at the user interface layer and uses the CLI fallback for model calls because declarative plugins cannot invoke subscription models directly. Local installation and the Desktop trial are pending; see [the plugin README](plugins/pawmusic-agent/README.md).
+
 ## Requirements
 
 - Node.js 22.19 or newer
