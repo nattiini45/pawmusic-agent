@@ -80,4 +80,6 @@ The CLI bridge launches `step` with argument arrays, captures JSONL, and extract
 **Status:** Accepted
 **Date:** 2026-12-29
 
-Each implementation step gets a feature branch and a draft PR. Because `main` starts empty and steps depend on earlier work, branches are stacked: each draft PR targets the previous step branch, and the final PR targets `main`. Nothing is pushed to `main`.
+Each implementation step gets a feature branch and a draft PR. The repository was empty, so the first pushed branch became the repository default branch and no `main` ref exists. Creating `main` would require pushing to `main`, which is forbidden.
+
+Branches are therefore stacked: each draft PR targets the previous step branch. The probe-step PR cannot be opened because there is no distinct base ref; this is recorded in `docs/PROGRESS.md`. The scaffold PR targets `probe/stepcode-pawmusic`.

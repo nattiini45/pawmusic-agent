@@ -24,6 +24,10 @@ Failed or blocked:
 Evidence: `docs/stepcode-probe.md`
 Decision: `docs/decisions.md`
 
+Probe commit: `10f9fd5` on `probe/stepcode-pawmusic`.
+
+PR blocker: the repository was empty and had no `main` ref. The first pushed branch became the default branch. Opening a probe PR would require creating `main`, which would violate the no-push-to-main rule. The probe branch is pushed; the scaffold draft PR will target it.
+
 ## Step 2 — Decide and scaffold
 
 **Status:** In progress
