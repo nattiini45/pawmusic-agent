@@ -6,6 +6,10 @@ Pawmusic Agent turns a typed or spoken music idea into a brief, a draft, structu
 
 The Step Code probe verified the subscription CLI route for `step-5` and `stepaudio-3-chat`, including audio input through a CLI extension. The same route returns `404 model_invalid` for `stepaudio-3-music`, `stepaudio-3-tts`, `stepaudio-3-asr-max`, `stepaudio-3-gen`, and `stepaudio-3-realtime`.
 
+## Realtime stretch
+
+The realtime voice stretch is not implemented because `stepaudio-3-realtime` is not reachable through the allowed Step Code CLI route and the plugin API has no subscription model-call interface. A regression test keeps `capabilities.realtime` false on every bridge. The core loop remains fully usable without realtime; a future supported bridge can add the capability without changing the music loop.
+
 This repository does not use an API key, read session credentials, or call the StepFun HTTP API directly. Live music generation and TTS therefore fail with explicit capability errors until the subscription route exposes those models. Replay mode exercises the planning, judging, and demo path with recorded probe transcripts and a clearly labeled local WAV.
 
 See [the probe report](docs/stepcode-probe.md) and [decisions](docs/decisions.md) for evidence.
