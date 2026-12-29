@@ -58,6 +58,8 @@ The demo runs three judged drafts, writes `runs/<timestamp>/result.json`, copies
 
 See the observed [sample replay run](docs/sample-run.md) for the final brief, scores, round summary, and real-engine Pawmusic validation.
 
+See the [sample live Step Plan run](docs/sample-live-run.md) for the real Music/TTS pilot, judge scores, Pawmusic validation, audio QA, and measured plan usage.
+
 ## Pawmusic export
 
 Each run exports a Pawmusic project containing:

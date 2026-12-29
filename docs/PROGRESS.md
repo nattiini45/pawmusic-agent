@@ -167,7 +167,7 @@ None. The final stacked draft PR is ready.
 
 ## Step 8 — Step Plan audio integration
 
-**Status:** Implemented; capped live pilot pending
+**Status:** Complete — live pilot passed with one audio-quality defect recorded
 
 Works:
 
@@ -187,12 +187,16 @@ Validation:
 - The quota-free demo completes and exports a Pawmusic project.
 - Relative Markdown links and `git diff --check` pass.
 - Independent deepseek-flash review found no blocking issue; ASR redaction, format validation, environment-only credentials, and stale documentation were hardened and re-reviewed.
+- Owner approved a US$50 cap; the ignored spend ledger records 1,679,483 Credits used, approximately US$0.2399.
+- A real one-round `step-plan` run completed: Step 5 brief, live Music WAV, Chat scores 7/7/7/9, Step 5 summary, live TTS WAV, and Pawmusic export.
+- The real Pawmusic engine loaded the live export with no missing or changed recordings.
+- Audio QA: Music draft is 139.12 seconds at 48 kHz stereo with +0.2 dBFS true peak, so it has clipping risk and is not production-audio-approved; the 12.16-second TTS summary peaks at -7.1 dBFS.
+- The compiled CLI rejects a missing `STEP_API_KEY` before Step 5 or any network call.
 
 Next:
 
-- Owner approved a US$50 cap in ignored `.pawstack/spend.json`; run one minimal live TTS and Music pilot after `STEP_API_KEY` is configured.
-- Record usage and generated-asset provenance without storing credentials.
+- Fix Music output headroom in the next audio iteration: add a measured peak/limiter stage before Pawmusic export, then rerun audio QA.
 
 ## Current status
 
-The code path for live Music, TTS, and ASR is implemented and quota-free tests pass. The owner approved a US$50 pilot cap. The remaining external gate is a personal `STEP_API_KEY` in the environment inherited by Step Code, followed by an app restart. Realtime and Gen remain out of scope for the current loop.
+The live Step Plan path is implemented and verified end to end. The pilot used about US$0.24 of the approved US$50 cap. The remaining product defect is Music output headroom: the generated draft measured +0.2 dBFS true peak. Realtime and Gen remain out of scope for the current loop.
