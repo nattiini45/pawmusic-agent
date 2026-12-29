@@ -37,10 +37,18 @@ Run the quota-free replay demo:
 pawmusic-agent demo --idea "lo-fi intro, sadder chorus"
 ```
 
+Recreate a judged draft as editable Pawmusic MIDI and compare the render with the original:
+
+```bash
+pawmusic-agent recreate --run-dir runs/<timestamp> --engine-dir /path/to/Pawmusic --max-rounds 2
+```
+
+Use `--bridge replay` for a quota-free recreation. The engine directory can also come from `PAWMUSIC_ENGINE_DIR`.
+
 Inspect the live bridge before a run:
 
 ```bash
 pawmusic-agent capabilities --bridge step-plan
 ```
 
-Return the run directory, final scores, summary, and Pawmusic project path to the user. Keep each run to at most three judged drafts.
+Return the run directory, final scores, summary, and Pawmusic project path to the user. For `recreate`, also return the MIDI project, render path, fidelity scores, and whether the judge was satisfied. Keep each run to at most three judged drafts.

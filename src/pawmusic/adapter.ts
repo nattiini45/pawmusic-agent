@@ -2,6 +2,7 @@ import { copyFile, mkdir, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { ValidationError } from "../core/errors.ts";
 import { safeStem, sha256File, writeJsonAtomic, writeTextAtomic } from "../core/run-store.ts";
+import type { MidiArrangementPlan, MidiInstrument } from "../core/midi.ts";
 import type { AudioAsset, MusicDraft, MusicRoundResult, SongBrief } from "../core/types.ts";
 
 const SONG_GITIGNORE = ".paw_cache/\nrenders/\n.pawmusic/\nrecordings/\n*.tmp\n";
@@ -12,6 +13,8 @@ export interface PawmusicExportOptions {
   draft: MusicDraft;
   rounds?: MusicRoundResult[];
   createdAt?: string;
+  includeAudioFallback?: boolean;
+  arrangement?: Pick<MidiArrangementPlan, "bpm" | "bars" | "timeSignature">;
 }
 
 export interface PawmusicExportResult {
@@ -20,6 +23,7 @@ export interface PawmusicExportResult {
   memoryPath: string;
   tracks: string[];
   recordings: string[];
+  midi: string[];
 }
 
 interface TrackRecord {
@@ -40,8 +44,22 @@ interface TrackRecord {
   provenance: Record<string, unknown>;
 }
 
+interface PawmusicTiming {
+  bpm: number;
+  bars: number;
+  timeSignature: [number, number];
+}
+
 function barsForBrief(brief: SongBrief): number {
   return Math.max(1, Math.ceil((brief.durationSeconds * brief.bpm) / 60 / 4));
+}
+
+function timingForExport(options: PawmusicExportOptions): PawmusicTiming {
+  return {
+    bpm: options.arrangement?.bpm ?? options.brief.bpm,
+    bars: options.arrangement?.bars ?? barsForBrief(options.brief),
+    timeSignature: options.arrangement?.timeSignature ?? [4, 4],
+  };
 }
 
 function uniqueId(base: string, used: Set<string>): string {
@@ -89,6 +107,8 @@ function makeTrack(
   engine: Record<string, unknown>,
   draft: MusicDraft,
   createdAt: string,
+  gainDb = 0,
+  pan = 0,
 ): TrackRecord {
   return {
     id,
@@ -96,8 +116,8 @@ function makeTrack(
     source,
     engine,
     clips: null,
-    gain_db: 0,
-    pan: 0,
+    gain_db: gainDb,
+    pan,
     mute: false,
     solo: false,
     fx: [],
@@ -114,17 +134,28 @@ function makeTrack(
   };
 }
 
+export function pawmusicMidiEngine(instrument: MidiInstrument): Record<string, unknown> {
+  if (instrument === "pluck") {
+    return { type: "synth", name: "pluck", preset: null, params: { tuning: "tuned" } };
+  }
+  if (instrument === "pad") {
+    return { type: "synth", name: "pad", preset: null, params: { attack_s: 0.18, release_s: 0.35 } };
+  }
+  return { type: "synth", name: instrument, preset: null, params: {} };
+}
+
 function memoryMarkdown(
   brief: SongBrief,
   draft: MusicDraft,
   rounds: MusicRoundResult[],
+  timing: PawmusicTiming,
   createdAt: string,
 ): string {
   const lines = [
     `# ${brief.title}`,
     "",
     `- Created: ${createdAt}`,
-    `- Tempo / Key / Bars: ${brief.bpm} BPM, ${brief.key}, ${barsForBrief(brief)} bars`,
+    `- Tempo / Key / Bars: ${timing.bpm} BPM, ${brief.key}, ${timing.bars} bars`,
     `- Genre: ${brief.genre}`,
     `- Mood: ${brief.mood}`,
     `- Instrumentation: ${brief.instrumentation.join(", ")}`,
@@ -157,39 +188,47 @@ export async function exportPawmusicProject(options: PawmusicExportOptions): Pro
   }
 
   const createdAt = options.createdAt ?? new Date().toISOString();
+  const timing = timingForExport(options);
   const usedIds = new Set<string>();
   const tracks = Object.create(null) as Record<string, TrackRecord>;
   const recordings: string[] = [];
-  const audioAssets = options.draft.stems.length > 0
-    ? options.draft.stems
-    : [{ name: "mix", path: options.draft.audioPath }];
-  for (const asset of audioAssets) {
-    const source = await copyRecording(projectDir, asset);
-    const id = uniqueId(asset.name, usedIds);
-    tracks[id] = makeTrack(id, "stem", source, { type: "audio" }, options.draft, createdAt);
-    recordings.push(source);
+  const midi: string[] = [];
+  if (options.includeAudioFallback !== false) {
+    const audioAssets = options.draft.stems.length > 0
+      ? options.draft.stems
+      : [{ name: "mix", path: options.draft.audioPath }];
+    for (const asset of audioAssets) {
+      const source = await copyRecording(projectDir, asset);
+      const id = uniqueId(asset.name, usedIds);
+      tracks[id] = makeTrack(id, "stem", source, { type: "audio" }, options.draft, createdAt);
+      recordings.push(source);
+    }
   }
   for (const asset of options.draft.midi) {
     const source = await copyMidi(projectDir, asset);
     const id = uniqueId(asset.name, usedIds);
+    const engine = asset.engine ?? pawmusicMidiEngine("pluck");
     tracks[id] = makeTrack(
       id,
       "midi",
       source,
-      { type: "synth", name: "pluck", preset: null, params: { tuning: "tuned" } },
+      engine,
       options.draft,
       createdAt,
+      asset.gainDb,
+      asset.pan,
     );
+    midi.push(source);
   }
 
   const song = {
     schema_version: 1,
     sound: 3,
     name: options.brief.title,
-    bpm: options.brief.bpm,
-    time_signature: [4, 4],
+    bpm: timing.bpm,
+    time_signature: timing.timeSignature,
     key: options.brief.key,
-    bars: barsForBrief(options.brief),
+    bars: timing.bars,
     loop: {
       enabled: false,
       start_bar: 0,
@@ -220,7 +259,7 @@ export async function exportPawmusicProject(options: PawmusicExportOptions): Pro
   const memoryPath = path.join(projectDir, "memory.md");
   await writeTextAtomic(path.join(projectDir, ".gitignore"), SONG_GITIGNORE);
   await writeJsonAtomic(songPath, song);
-  await writeTextAtomic(memoryPath, memoryMarkdown(options.brief, options.draft, options.rounds ?? [], createdAt));
+  await writeTextAtomic(memoryPath, memoryMarkdown(options.brief, options.draft, options.rounds ?? [], timing, createdAt));
   await writeJsonAtomic(path.join(projectDir, "pawmusic-agent.json"), {
     schema_version: 1,
     brief: options.brief,
@@ -228,5 +267,5 @@ export async function exportPawmusicProject(options: PawmusicExportOptions): Pro
     rounds: options.rounds ?? [],
     created_at: createdAt,
   });
-  return { projectDir, songPath, memoryPath, tracks: Object.keys(tracks), recordings };
+  return { projectDir, songPath, memoryPath, tracks: Object.keys(tracks), recordings, midi };
 }

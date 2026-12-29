@@ -37,6 +37,17 @@ test("buildStepArgs adds the audio extension only for audio requests", () => {
   assert.match(args[extensionIndex + 1]!, /stepcode-audio-extension\.(?:ts|js)$/u);
 });
 
+test("buildStepArgs supports multiple audio inputs", () => {
+  const args = buildStepArgs({
+    model: "stepaudio-3-chat",
+    systemPrompt: "Compare.",
+    promptFile: "C:/prompts/compare.txt",
+    audioPaths: ["C:/audio/original.wav", "C:/audio/reconstruction.wav"],
+  });
+  assert.ok(args.includes("-e"));
+  assert.equal(args.at(-1), "@C:/prompts/compare.txt");
+});
+
 test("audio helpers map MIME types, environment, and base64 data", async (t) => {
   assert.equal(audioMimeType("draft.WAV"), "audio/wav");
   assert.equal(audioMimeType("draft.mp3"), "audio/mpeg");
@@ -46,6 +57,13 @@ test("audio helpers map MIME types, environment, and base64 data", async (t) => 
   const audioPath = path.join(root, "draft.wav");
   await writeFile(audioPath, Buffer.from([1, 2, 3]));
   assert.equal(audioExtensionEnv(audioPath).PAWMUSIC_AUDIO_MIME, "audio/wav");
+  const reconstructionPath = path.join(root, "reconstruction.mp3");
+  await writeFile(reconstructionPath, Buffer.from([4, 5, 6]));
+  const multi = audioExtensionEnv([audioPath, reconstructionPath]);
+  assert.deepEqual(JSON.parse(multi.PAWMUSIC_AUDIO_FILES!), [
+    { audioPath, mimeType: "audio/wav" },
+    { audioPath: reconstructionPath, mimeType: "audio/mpeg" },
+  ]);
   assert.deepEqual(await readAudioForExtension(audioPath), {
     data: "AQID",
     mimeType: "audio/wav",

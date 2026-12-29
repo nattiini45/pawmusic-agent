@@ -1,0 +1,24 @@
+{
+  "judgement": {
+    "scores": {
+      "fidelity": 6,
+      "melody": 6,
+      "rhythm": 7,
+      "harmony": 7,
+      "arrangement": 6,
+      "timbre": 6
+    },
+    "top3Fixes": [
+      "Bring the lead forward by 2 dB in the chorus.",
+      "Add the missing snare on beats two and four.",
+      "Use a warmer pad attack and longer release."
+    ]
+  },
+  "transcript": {
+    "model": "stepaudio-3-chat",
+    "latencyMs": 1100,
+    "prompt": "Replay reconstruction judgement",
+    "response": "Recorded judgement fixture",
+    "rawEvents": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "analysis": {
+    "bpm": 80,
+    "key": "A minor",
+    "durationSeconds": 30,
+    "sections": [
+      { "name": "intro", "direction": "sparse electric piano and soft drums" },
+      { "name": "chorus", "direction": "sadder lead over wider chords" }
+    ],
+    "chordProgression": ["Am7", "Fmaj7"],
+    "melody": "A minor pentatonic motif, mostly quarter notes, low register",
+    "bass": "root notes on beats one and three",
+    "drums": "soft kick on one and three, snare on two and four, closed hats",
+    "instrumentation": ["electric piano", "soft drums", "bass"],
+    "confidence": 0.72
+  },
+  "transcript": {
+    "model": "stepaudio-3-chat",
+    "latencyMs": 1000,
+    "prompt": "Replay MIDI analysis",
+    "response": "Recorded analysis fixture",
+    "rawEvents": []
+  }
+}

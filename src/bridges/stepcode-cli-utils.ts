@@ -28,7 +28,9 @@ export function buildStepArgs(input: {
   systemPrompt: string;
   promptFile: string;
   audioPath?: string;
+  audioPaths?: string[];
 }): string[] {
+  const audioPaths = input.audioPaths ?? (input.audioPath ? [input.audioPath] : []);
   const args = [
     "--provider",
     "step",
@@ -50,7 +52,7 @@ export function buildStepArgs(input: {
     "json",
     "--print",
   ];
-  if (input.audioPath) args.push("-e", resolveExtensionPath());
+  if (audioPaths.length > 0) args.push("-e", resolveExtensionPath());
   args.push(`@${input.promptFile}`);
   return args;
 }
@@ -59,10 +61,17 @@ export function audioMimeType(audioPath: string): string {
   return audioMimeTypes[path.extname(audioPath).toLowerCase()] ?? "audio/wav";
 }
 
-export function audioExtensionEnv(audioPath: string): NodeJS.ProcessEnv {
+export function audioExtensionEnv(audioPaths: string | string[]): NodeJS.ProcessEnv {
+  const paths = Array.isArray(audioPaths) ? audioPaths : [audioPaths];
+  const items = paths.map((audioPath) => ({
+    audioPath: path.resolve(audioPath),
+    mimeType: audioMimeType(audioPath),
+  }));
   return {
-    PAWMUSIC_AUDIO_FILE: path.resolve(audioPath),
-    PAWMUSIC_AUDIO_MIME: audioMimeType(audioPath),
+    PAWMUSIC_AUDIO_FILES: JSON.stringify(items),
+    ...(items.length === 1
+      ? { PAWMUSIC_AUDIO_FILE: items[0]!.audioPath, PAWMUSIC_AUDIO_MIME: items[0]!.mimeType }
+      : {}),
   };
 }
 

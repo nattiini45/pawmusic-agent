@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { StepCodeBridgeError, UnsupportedCapabilityError, ValidationError } from "../core/errors.ts";
+import { redactSecrets } from "../core/redaction.ts";
 import {
   buildJudgePrompt,
   buildPlanPrompt,
@@ -12,6 +13,24 @@ import {
   SUMMARY_SYSTEM_PROMPT,
 } from "../core/prompts.ts";
 import { writeJsonAtomic } from "../core/run-store.ts";
+import {
+  buildMidiAnalysisPrompt,
+  buildMidiPlanPrompt,
+  buildReconstructionJudgePrompt,
+  MIDI_ANALYSIS_SYSTEM_PROMPT,
+  MIDI_PLAN_SYSTEM_PROMPT,
+  RECONSTRUCTION_JUDGE_SYSTEM_PROMPT,
+} from "../core/midi-prompts.ts";
+import type {
+  AnalyzeAudioForMidiRequest,
+  AnalyzeAudioForMidiResult,
+  JudgeReconstructionRequest,
+  JudgeReconstructionResult,
+  MidiRecreationBridge,
+  PlanMidiArrangementRequest,
+  PlanMidiArrangementResult,
+} from "../core/midi-bridge.ts";
+import { validateAudioAnalysis, validateMidiArrangement, validateReconstructionJudge } from "../core/midi.ts";
 import type {
   BridgeCapabilities,
   BridgeTranscript,
@@ -50,13 +69,7 @@ interface RunRequest {
   workDir: string;
   label: string;
   audioPath?: string;
-}
-
-function redactSecrets(text: string): string {
-  return text
-    .replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [redacted]")
-    .replace(/\bgh[opusr]_[A-Za-z0-9]{20,}\b/g, "[redacted-github-token]")
-    .replace(/\bsk-[A-Za-z0-9_-]{16,}\b/g, "[redacted-api-key]");
+  audioPaths?: string[];
 }
 
 export function parseJsonl(stdout: string): unknown[] {
@@ -101,7 +114,7 @@ function compactEvents(events: unknown[]): unknown[] {
   });
 }
 
-export class CliBridge implements StepCodeBridge {
+export class CliBridge implements StepCodeBridge, MidiRecreationBridge {
   readonly kind = "cli" as const;
   private readonly stepBin: string;
   private readonly cwd: string;
@@ -130,11 +143,12 @@ export class CliBridge implements StepCodeBridge {
     await mkdir(request.workDir, { recursive: true });
     const promptFile = path.join(request.workDir, `${request.label}.prompt.txt`);
     await writeFile(promptFile, request.prompt, "utf8");
+    const audioPaths = request.audioPaths ?? (request.audioPath ? [request.audioPath] : []);
     const args = buildStepArgs({
       model: request.model,
       systemPrompt: request.systemPrompt,
       promptFile,
-      ...(request.audioPath ? { audioPath: request.audioPath } : {}),
+      ...(audioPaths.length > 0 ? { audioPaths } : {}),
     });
     const started = performance.now();
     const result = await new Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean }>(
@@ -143,7 +157,7 @@ export class CliBridge implements StepCodeBridge {
           cwd: this.cwd,
           env: {
             ...process.env,
-            ...(request.audioPath ? audioExtensionEnv(request.audioPath) : {}),
+            ...(audioPaths.length > 0 ? audioExtensionEnv(audioPaths) : {}),
           },
           windowsHide: true,
           shell: false,
@@ -175,7 +189,7 @@ export class CliBridge implements StepCodeBridge {
       },
     );
     const latencyMs = Math.round(performance.now() - started);
-    const safeStderr = redactSecrets(result.stderr);
+    const safeStderr = redactSecrets(result.stderr, process.env.STEP_API_KEY);
     if (result.timedOut) {
       throw new StepCodeBridgeError(request.model, result.code, `Timed out after ${this.timeoutMs} ms. ${safeStderr}`);
     }
@@ -250,6 +264,41 @@ export class CliBridge implements StepCodeBridge {
       label: `summary-${request.round}`,
     });
     return { text: transcript.response.trim(), transcript };
+  }
+
+  async analyzeAudioForMidi(request: AnalyzeAudioForMidiRequest): Promise<AnalyzeAudioForMidiResult> {
+    const transcript = await this.run({
+      model: "stepaudio-3-chat",
+      systemPrompt: MIDI_ANALYSIS_SYSTEM_PROMPT,
+      prompt: buildMidiAnalysisPrompt(request.brief),
+      workDir: request.workDir,
+      label: "midi-analysis",
+      audioPaths: [request.audioPath],
+    });
+    return { analysis: validateAudioAnalysis(parseJsonObject(transcript.response)), transcript };
+  }
+
+  async planMidiArrangement(request: PlanMidiArrangementRequest): Promise<PlanMidiArrangementResult> {
+    const transcript = await this.run({
+      model: "step-5",
+      systemPrompt: MIDI_PLAN_SYSTEM_PROMPT,
+      prompt: buildMidiPlanPrompt(request),
+      workDir: request.workDir,
+      label: `midi-plan-${request.round}`,
+    });
+    return { arrangement: validateMidiArrangement(parseJsonObject(transcript.response)), transcript };
+  }
+
+  async judgeReconstruction(request: JudgeReconstructionRequest): Promise<JudgeReconstructionResult> {
+    const transcript = await this.run({
+      model: "stepaudio-3-chat",
+      systemPrompt: RECONSTRUCTION_JUDGE_SYSTEM_PROMPT,
+      prompt: buildReconstructionJudgePrompt(request.brief),
+      workDir: request.workDir,
+      label: `midi-judge-${request.round}`,
+      audioPaths: [request.originalAudioPath, request.reconstructionAudioPath],
+    });
+    return { judgement: validateReconstructionJudge(parseJsonObject(transcript.response)), transcript };
   }
 
   async generateMusic(_request: GenerateMusicRequest): Promise<MusicDraft> {

@@ -1,12 +1,14 @@
 # Pawmusic Agent
 
-Pawmusic Agent turns a typed or spoken music idea into a brief, a draft, structured feedback, a revised brief, and an editable Pawmusic project. Step 5 is the agent brain; StepAudio 3 Chat listens back and judges each draft.
+Pawmusic Agent turns a typed or spoken music idea into a brief, a draft, structured feedback, a revised brief, and an editable Pawmusic project. Step 5 is the agent brain; StepAudio 3 Chat listens back and judges each draft. A separate `recreate` command can turn a judged draft into editable Pawmusic MIDI and judge the rendered reconstruction against the original audio.
 
 ## Current status
 
 The live `step-plan` bridge combines Step Code with the documented Step Plan audio API. Step 5 and StepAudio 3 Chat still run through the Step Code CLI; StepAudio 3 Music, TTS, and ASR Max use `https://api.stepfun.ai/step_plan/v1/audio/...`, so usage draws from Step Plan Credits rather than pay-as-you-go billing.
 
 `run` defaults to `step-plan`. The chat-only `cli` bridge remains available for probing or restricted environments, and `demo` remains quota-free.
+
+The MIDI recreation path is implemented and live-tested end to end. The functional pilot passed, but the audio judge scored fidelity low, so the current built-in synth reconstruction is not yet a quality-approved replacement for the generated draft. See the [sample MIDI recreation run](docs/sample-midi-recreation-run.md).
 
 ## Realtime stretch
 
@@ -39,6 +41,7 @@ The source under [plugins/pawmusic-agent](plugins/pawmusic-agent/step.plugin.jso
 - Step Code CLI 1.1.3 or newer for live Step 5 and Chat calls
 - An active Step Plan subscription for live calls
 - A personal StepFun API key in `STEP_API_KEY` for live Music, TTS, and ASR calls
+- A local Pawmusic engine checkout for `recreate`; its `.venv` is used automatically, or set `PAWMUSIC_PYTHON`
 
 ## Install and check
 
@@ -78,6 +81,36 @@ pawmusic/
 ```
 
 The adapter writes `schema_version: 1` and `sound: 3`. Stereo-only drafts become one `stem` track with `engine: {"type":"audio"}`; stems and MIDI become one track per asset. Audio is copied into `recordings/` with a content-hash filename, matching the engine's ingest convention. The exported demo project was loaded successfully with the real Pawmusic engine's `project.load_song`, with no missing or changed recordings.
+
+## Recreate a run as Pawmusic MIDI
+
+`recreate` analyses the final draft with StepAudio 3 Chat, asks Step 5 for a bounded MIDI arrangement, writes one Standard MIDI File per track, exports a MIDI-only Pawmusic project, renders it with the external engine, and judges the render against the original with both audio files in one Chat request. Step 5 revises from the judge fixes for up to three rounds.
+
+```bash
+npx tsx src/cli.ts recreate \
+  --run-dir runs/<timestamp> \
+  --engine-dir /path/to/Pawmusic \
+  --max-rounds 2
+```
+
+The command defaults to the chat-only `cli` bridge. Use `--bridge replay` for a quota-free run with recorded transcripts. The engine directory can also come from `PAWMUSIC_ENGINE_DIR`. The renderer uses `PAWMUSIC_PYTHON` when set, otherwise the engine's `.venv`/`venv`, then the system `python`.
+
+Outputs are written under `midi-recreation/` in the source run directory:
+
+```text
+midi-recreation/
+  result.json
+  round-1/
+    arrangement.json
+    midi/*.mid
+    pawmusic/
+    renders/midi/master.wav
+    judgement.json
+```
+
+The Pawmusic song's BPM, bar count, and time signature come from the MIDI arrangement rather than the original brief, so the project timeline matches the generated MIDI. See the [MIDI recreation spec](docs/midi-recreation-spec.md) and [sample live pilot](docs/sample-midi-recreation-run.md).
+
+The engine is preflighted before model calls, and an existing non-empty `midi-recreation/` directory is rejected before quota is spent. Use a fresh run directory for a retry.
 
 ## Run commands
 
