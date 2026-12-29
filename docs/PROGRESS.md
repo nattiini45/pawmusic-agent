@@ -30,12 +30,30 @@ PR blocker: the repository was empty and had no `main` ref. The first pushed bra
 
 ## Step 2 — Decide and scaffold
 
-**Status:** In progress
+**Status:** Complete
+
+Works:
+
+- Chose the CLI bridge from probe evidence and recorded the decision in `docs/decisions.md`.
+- Added the strict TypeScript core types, validation, prompts, atomic run store, and public exports.
+- Added `StepCodeBridge` with CLI, plugin, and replay implementations.
+- Added the CLI audio extension and quota-free replay fixtures from the real probe transcripts.
+- Added the CLI entry point, capability inspection, replay demo, README, and ignore rules.
+- `npm run check` passes: typecheck plus 26 tests.
+- `npm run build` passes.
+- `npm run demo` writes a labeled replay result under `runs/<timestamp>/`.
+- Ran one short live Step 5 summary smoke through `CliBridge`; it returned the corrected `3/10` summary and replaced the earlier probe fixture.
+
+Failed or blocked:
+
+- Live music generation and TTS remain unavailable through the allowed Step Code route.
+- The repository has no `main` ref, so the probe-step PR cannot be opened without violating the no-push-to-main rule.
 
 Next:
 
-- Create the TypeScript package, bridge interface, CLI bridge, plugin adapter, replay fixtures, tests, README, and ignore rules.
-- Keep unsupported music/TTS/realtime operations explicit and tested.
+- Implement the Step Code-independent core loop and maximum-three-round revision policy.
+- Add the Pawmusic project adapter and validate its output against the real engine format.
+- Keep realtime documented as blocked unless a supported subscription route appears.
 
 ## Current blocker
 

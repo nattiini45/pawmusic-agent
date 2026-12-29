@@ -1,0 +1,70 @@
+{
+  "brief": {
+    "title": "Rainy Window",
+    "genre": "lo-fi",
+    "mood": "sad",
+    "bpm": 80,
+    "key": "Am",
+    "instrumentation": [
+      "electric piano",
+      "sub bass",
+      "soft drums"
+    ],
+    "structure": [
+      {
+        "name": "intro",
+        "direction": "strip back to sparse, dusty electric piano with ample space and minimal accompaniment"
+      },
+      {
+        "name": "chorus",
+        "direction": "introduce a sadder, lower-register melody with darker harmony; add soft drums and sub bass for a fuller contrast"
+      }
+    ],
+    "durationSeconds": 30
+  },
+  "transcript": {
+    "model": "step-5",
+    "latencyMs": 0,
+    "prompt": "Revise this brief using the top fix. Original brief: {\"title\":\"Rainy Window\",\"genre\":\"lo-fi\",\"mood\":\"sad\",\"bpm\":80,\"key\":\"Am\",\"instrumentation\":[\"electric piano\",\"sub bass\",\"soft drums\"],\"structure\":[{\"name\":\"intro\",\"direction\":\"dusty keys\"},{\"name\":\"chorus\",\"direction\":\"sadder\"}],\"duration_seconds\":30}. Top fix: \"Introduce clear section contrast: strip back for the intro, then bring in a sadder, lower-register melody and darker harmony for the chorus.\" Return the full revised JSON with the same keys.",
+    "response": "{\"title\":\"Rainy Window\",\"genre\":\"lo-fi\",\"mood\":\"sad\",\"bpm\":80,\"key\":\"Am\",\"instrumentation\":[\"electric piano\",\"sub bass\",\"soft drums\"],\"structure\":[{\"name\":\"intro\",\"direction\":\"strip back to sparse, dusty electric piano with ample space and minimal accompaniment\"},{\"name\":\"chorus\",\"direction\":\"introduce a sadder, lower-register melody with darker harmony; add soft drums and sub bass for a fuller contrast\"}],\"duration_seconds\":30}",
+    "rawEvents": [
+      {
+        "type": "message_end",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"title\":\"Rainy Window\",\"genre\":\"lo-fi\",\"mood\":\"sad\",\"bpm\":80,\"key\":\"Am\",\"instrumentation\":[\"electric piano\",\"sub bass\",\"soft drums\"],\"structure\":[{\"name\":\"intro\",\"direction\":\"strip back to sparse, dusty electric piano with ample space and minimal accompaniment\"},{\"name\":\"chorus\",\"direction\":\"introduce a sadder, lower-register melody with darker harmony; add soft drums and sub bass for a fuller contrast\"}],\"duration_seconds\":30}"
+            }
+          ],
+          "api": "openai-completions",
+          "provider": "step",
+          "model": "step-5",
+          "usage": {
+            "input": 1430,
+            "output": 107,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 1537,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0
+            }
+          },
+          "stopReason": "stop",
+          "timestamp": 1798571407073,
+          "responseId": "bfd4a2185e4c89d561e2c436d74d0320.01a2c335e0ce7483bb194ec548a91923",
+          "rawStopReason": "stop"
+        }
+      },
+      {
+        "type": "agent_settled"
+      }
+    ]
+  }
+}
