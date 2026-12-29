@@ -18,7 +18,7 @@ Failed or blocked:
 
 - Plugin `entry` scripts are not executed; plugins have no supported subscription model-call API.
 - `@audio` is read as UTF-8 text by the CLI, not attached as audio.
-- `stepaudio-3-music`, `stepaudio-3-tts`, `stepaudio-3-asr-max`, `stepaudio-3-gen`, and `stepaudio-3-realtime` returned `404 model_invalid` through the allowed route.
+- `stepaudio-3-music`, `stepaudio-3-tts`, `stepaudio-3-asr-max`, `stepaudio-3-gen`, and `stepaudio-3-realtime` returned `404 model_invalid` through the Step Code chat route. StepFun's December 28 announcement confirms they are included in Step Plan; the initial probe treated the personal-key audio route as forbidden, and ADR-012 later superseded that policy.
 - Music failed three attempts: documented ID, preview ID, provider-prefixed ID.
 
 Evidence: `docs/stepcode-probe.md`
@@ -165,6 +165,34 @@ Next:
 
 None. The final stacked draft PR is ready.
 
-## Current blocker
+## Step 8 — Step Plan audio integration
 
-The subscription's Step Code CLI path reaches Step 5 and StepAudio 3 Chat, but not the music, TTS, ASR Max, Gen, or Realtime endpoints. The project will not use an API key or direct StepFun HTTP calls to work around this. The core loop and Pawmusic export have been completed and validated with recorded transcripts and a labeled demo draft.
+**Status:** Implemented; capped live pilot pending
+
+Works:
+
+- Added ADR-012 and `docs/step-plan-audio-spec.md` after the owner approved adapting the initial transport rule.
+- Added `StepPlanAudioClient` for Music submit/query, TTS, and ASR Max through `https://api.stepfun.ai/step_plan/v1`.
+- Added `StepPlanBridge`, which delegates Step 5 and Chat to `CliBridge` and uses the audio client for Music, TTS, and ASR.
+- `run` now defaults to `step-plan`; `cli` remains the chat-only bridge and `demo` remains quota-free.
+- `STEP_API_KEY` is read only at runtime, never persisted or logged, and redacted from errors.
+- Missing keys fail before Step 5 or any network request.
+- Added quota-free tests for request shapes, polling, timeouts, SSE parsing, binary writes, plan-only URLs, redaction, and bridge selection.
+- Updated README, plugin skill, probe report, decisions, and security documentation.
+
+Validation:
+
+- `npm run check` passes: typecheck plus 53 tests.
+- `npm run build` passes.
+- The quota-free demo completes and exports a Pawmusic project.
+- Relative Markdown links and `git diff --check` pass.
+- Independent deepseek-flash review found no blocking issue; ASR redaction, format validation, environment-only credentials, and stale documentation were hardened and re-reviewed.
+
+Next:
+
+- Obtain the owner's credit cap, then run one minimal live TTS and Music pilot.
+- Record usage and generated-asset provenance without storing credentials.
+
+## Current status
+
+The code path for live Music, TTS, and ASR is implemented and quota-free tests pass. The remaining external gate is the owner-approved spend cap and personal `STEP_API_KEY` for a live pilot. Realtime and Gen remain out of scope for the current loop.

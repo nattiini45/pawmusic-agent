@@ -4,5 +4,6 @@ coverage/
 runs/
 .stepcode/
 .pawstack-tmp/
+.pawstack/
 *.log
 .DS_Store

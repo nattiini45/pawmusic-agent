@@ -26,8 +26,8 @@ test("plugin skill has valid frontmatter and safe operating rules", async () => 
   assert.ok(frontmatter);
   assert.match(frontmatter, /^name: pawmusic-agent$/mu);
   assert.match(frontmatter, /^description: .+$/mu);
-  assert.match(skill, /Never call the StepFun HTTP API directly/u);
-  assert.match(skill, /Never ask for, read, print, or store an API key/u);
+  assert.match(skill, /Use the CLI's `step-plan` bridge for audio calls/u);
+  assert.match(skill, /Never ask for, print, or store `STEP_API_KEY`/u);
   assert.match(skill, /pawmusic-agent run --idea/u);
   assert.match(skill, /pawmusic-agent demo/u);
 });

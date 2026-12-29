@@ -15,7 +15,8 @@ test("parseCliArgs handles commands, flags, and invalid values", () => {
     maxRounds: 2,
   });
   assert.equal(parseCliArgs(["demo"]).idea, "lo-fi intro, sadder chorus");
-  assert.equal(parseCliArgs(["run"]).bridge, "cli");
+  assert.equal(parseCliArgs(["run"]).bridge, "step-plan");
+  assert.equal(parseCliArgs(["run", "--bridge", "cli"]).bridge, "cli");
   assert.equal(parseCliArgs(["run", "--audio", "idea.wav"]).audioPath, "idea.wav");
   const audioDemo = parseCliArgs(["demo", "--audio", "idea.wav"]);
   assert.equal(audioDemo.idea, undefined);
@@ -24,6 +25,17 @@ test("parseCliArgs handles commands, flags, and invalid values", () => {
   assert.throws(() => parseCliArgs(["demo", "--bridge", "other"]), /Unsupported bridge/u);
   assert.throws(() => parseCliArgs(["demo", "--output"]), /requires a value/u);
   assert.throws(() => parseCliArgs(["run", "--max-rounds", "x"]), /must be an integer/u);
+});
+
+test("step-plan capabilities are inspectable without a key or network call", async () => {
+  const result = (await runCli(["capabilities", "--bridge", "step-plan"])) as {
+    bridge: string;
+    capabilities: { generateMusic: boolean; synthesizeSpeech: boolean; realtime: boolean };
+  };
+  assert.equal(result.bridge, "step-plan");
+  assert.equal(result.capabilities.generateMusic, true);
+  assert.equal(result.capabilities.synthesizeSpeech, true);
+  assert.equal(result.capabilities.realtime, false);
 });
 
 test("demo command writes a replay result without subscription calls", async (t) => {

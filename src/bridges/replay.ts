@@ -93,7 +93,7 @@ export class ReplayBridge implements StepCodeBridge {
   async synthesizeSpeech(_request: SynthesizeSpeechRequest): Promise<SpeechResult> {
     throw new UnsupportedCapabilityError(
       "replay.synthesizeSpeech",
-      "The probe could not reach stepaudio-3-tts, so replay mode writes text summaries only.",
+      "Step Plan includes stepaudio-3-tts, but its documented audio route requires a personal API key and direct HTTP; replay mode writes text summaries only.",
     );
   }
 }

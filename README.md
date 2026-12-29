@@ -4,13 +4,15 @@ Pawmusic Agent turns a typed or spoken music idea into a brief, a draft, structu
 
 ## Current status
 
-The Step Code probe verified the subscription CLI route for `step-5` and `stepaudio-3-chat`, including audio input through a CLI extension. The same route returns `404 model_invalid` for `stepaudio-3-music`, `stepaudio-3-tts`, `stepaudio-3-asr-max`, `stepaudio-3-gen`, and `stepaudio-3-realtime`.
+The live `step-plan` bridge combines Step Code with the documented Step Plan audio API. Step 5 and StepAudio 3 Chat still run through the Step Code CLI; StepAudio 3 Music, TTS, and ASR Max use `https://api.stepfun.ai/step_plan/v1/audio/...`, so usage draws from Step Plan Credits rather than pay-as-you-go billing.
+
+`run` defaults to `step-plan`. The chat-only `cli` bridge remains available for probing or restricted environments, and `demo` remains quota-free.
 
 ## Realtime stretch
 
-The realtime voice stretch is not implemented because `stepaudio-3-realtime` is not reachable through the allowed Step Code CLI route and the plugin API has no subscription model-call interface. A regression test keeps `capabilities.realtime` false on every bridge. The core loop remains fully usable without realtime; a future supported bridge can add the capability without changing the music loop.
+The realtime voice stretch is not implemented. Step Plan includes `stepaudio-3-realtime`, but the current bridge does not open the documented WebSocket. A regression test keeps `capabilities.realtime` false on every bridge. The core loop remains fully usable without realtime; a future bridge can add the capability without changing the music loop.
 
-This repository does not use an API key, read session credentials, or call the StepFun HTTP API directly. Live music generation and TTS therefore fail with explicit capability errors until the subscription route exposes those models. Replay mode exercises the full planning, judging, revision, and export path with recorded probe transcripts and a clearly labeled local WAV.
+Live runs require a personal StepFun API key in `STEP_API_KEY`. The key is read only at runtime, is never written to run artifacts or logs, and is redacted from errors. Replay mode remains available without a key and exercises the full planning, judging, revision, and export path with recorded probe transcripts and a clearly labeled local WAV.
 
 See [the probe report](docs/stepcode-probe.md) and [decisions](docs/decisions.md) for evidence.
 
@@ -18,24 +20,25 @@ See [the probe report](docs/stepcode-probe.md) and [decisions](docs/decisions.md
 
 ```text
 src/core/       Step Code-independent brief, validation, prompts, run store, and loop
-src/bridges/    StepCodeBridge plus CLI, plugin, and replay implementations
+src/bridges/    StepCodeBridge plus CLI, plugin, replay, and Step Plan implementations
 src/pawmusic/   Adapter that writes Pawmusic project files
 src/cli.ts      CLI fallback and local demo entry point
 fixtures/       Recorded probe transcripts and the demo draft
 tests/          Quota-free unit and integration tests
 ```
 
-The core depends only on the `StepCodeBridge` interface. The production bridge launches the installed Step Code CLI with argument arrays, captures JSONL, and extracts the final assistant message. Audio judging uses the bundled `before_provider_request` extension to add an `input_audio` block without handling credentials.
+The core depends only on the `StepCodeBridge` interface. `StepPlanBridge` delegates Step 5 and Chat calls to `CliBridge`, which launches the installed Step Code CLI with argument arrays and captures JSONL. Audio judging uses the bundled `before_provider_request` extension to add an `input_audio` block. Music, TTS, and ASR use a separate audio client restricted to the Step Plan base URL.
 
 ## Step Code plugin launcher
 
-The source under [plugins/pawmusic-agent](plugins/pawmusic-agent/step.plugin.json) exposes a Pawmusic Agent skill for Step Code Desktop. It is plugin-first at the user interface layer and uses the CLI fallback for model calls because declarative plugins cannot invoke subscription models directly. Local installation and the Desktop trial are pending; see [the plugin README](plugins/pawmusic-agent/README.md).
+The source under [plugins/pawmusic-agent](plugins/pawmusic-agent/step.plugin.json) exposes a Pawmusic Agent skill for Step Code Desktop. It is plugin-first at the user interface layer and launches the local CLI because declarative plugins cannot invoke subscription models directly. The CLI's `step-plan` bridge uses Step Code for Step 5/Chat and the Step Plan audio API for Music/TTS/ASR. Local installation and the Desktop trial are pending; see [the plugin README](plugins/pawmusic-agent/README.md).
 
 ## Requirements
 
 - Node.js 22.19 or newer
 - Step Code CLI 1.1.3 or newer for live Step 5 and Chat calls
 - An active Step Plan subscription for live calls
+- A personal StepFun API key in `STEP_API_KEY` for live Music, TTS, and ASR calls
 
 ## Install and check
 
@@ -76,34 +79,38 @@ The adapter writes `schema_version: 1` and `sound: 3`. Stereo-only drafts become
 
 ## Run commands
 
-Typed idea through the live CLI bridge:
+Set `STEP_API_KEY` in the process environment or your secret manager before a live run. Do not put the key in a command, file, fixture, or commit.
+
+Typed idea through the live Step Plan bridge:
 
 ```bash
 npx tsx src/cli.ts run --idea "lo-fi intro, sadder chorus"
 ```
 
-Spoken idea through the live CLI bridge:
+Spoken idea through the live Step Plan bridge:
 
 ```bash
 npx tsx src/cli.ts run --audio "idea.wav"
 ```
 
-The live command fails before making a model call when the selected bridge lacks music generation. This preserves subscription quota and makes the current blocker explicit. Use `demo` for the complete quota-free path.
+The live command uses `step-plan` by default and fails before Step 5 if `STEP_API_KEY` is missing. Use `--bridge cli` for the chat-only probe bridge or `demo` for the complete quota-free path.
 
 ## Inspect bridge capabilities
 
 ```bash
 npx tsx src/cli.ts capabilities --bridge replay
 npx tsx src/cli.ts capabilities --bridge cli
+npx tsx src/cli.ts capabilities --bridge step-plan
 npx tsx src/cli.ts capabilities --bridge plugin
 ```
 
 ## Security boundaries
 
-- No API keys or bearer tokens are accepted by this package.
-- Step Code owns authentication and subscription accounting.
-- The CLI bridge never reads `auth.json` or other credential files.
-- Unsupported music, TTS, and realtime operations fail explicitly rather than substituting another model.
+- The only accepted credential is `STEP_API_KEY`, read at runtime and never persisted or logged.
+- Audio requests are restricted to `https://api.stepfun.ai/step_plan/v1`; there is no pay-as-you-go fallback.
+- The package never reads Step Code OAuth tokens or `auth.json`.
+- Provider errors redact authorization material and key-shaped values.
+- Unsupported realtime operations fail explicitly rather than substituting another model.
 
 ## Development
 

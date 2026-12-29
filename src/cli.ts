@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { CliBridge } from "./bridges/cli.ts";
 import { PluginBridge } from "./bridges/plugin.ts";
 import { ReplayBridge } from "./bridges/replay.ts";
+import { StepPlanBridge } from "./bridges/step-plan.ts";
 import type { StepCodeBridge } from "./core/bridge.ts";
 import { runMusicLoop } from "./core/loop.ts";
 import { writeJsonAtomic } from "./core/run-store.ts";
@@ -16,7 +17,7 @@ const DEFAULT_IDEA = "lo-fi intro, sadder chorus";
 
 export interface CliOptions {
   command: "demo" | "run" | "capabilities" | "help" | "version";
-  bridge: "replay" | "cli" | "plugin";
+  bridge: "replay" | "cli" | "plugin" | "step-plan";
   outputRoot: string;
   idea?: string;
   audioPath?: string;
@@ -59,7 +60,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
       const value = args.shift();
       if (!value) throw new Error(`${flag} requires a value.`);
       if (flag === "--bridge") {
-        if (value !== "replay" && value !== "cli" && value !== "plugin") {
+        if (value !== "replay" && value !== "cli" && value !== "plugin" && value !== "step-plan") {
           throw new Error(`Unsupported bridge: ${value}`);
         }
         options.bridge = value;
@@ -84,7 +85,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
     }
   }
 
-  if (options.command === "run" && !bridgeSpecified) options.bridge = "cli";
+  if (options.command === "run" && !bridgeSpecified) options.bridge = "step-plan";
   if (options.command === "demo") {
     if (options.bridge !== "replay") {
       throw new Error("The demo command uses replay mode so it never consumes subscription quota.");
@@ -97,6 +98,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
 function selectBridge(kind: CliOptions["bridge"]): StepCodeBridge {
   if (kind === "cli") return new CliBridge();
   if (kind === "plugin") return new PluginBridge();
+  if (kind === "step-plan") return new StepPlanBridge();
   return new ReplayBridge();
 }
 
@@ -105,7 +107,7 @@ export async function runCli(argv: string[]): Promise<unknown> {
   if (options.command === "help") {
     return {
       usage:
-        "pawmusic-agent <demo|run|capabilities> [--bridge replay|cli|plugin] [--output DIR] [--idea TEXT | --audio FILE] [--max-rounds 1..3]",
+        "pawmusic-agent <demo|run|capabilities> [--bridge replay|cli|plugin|step-plan] [--output DIR] [--idea TEXT | --audio FILE] [--max-rounds 1..3]",
       commands: ["demo", "run", "capabilities", "help", "version"],
     };
   }

@@ -42,6 +42,11 @@ test("ReplayBridge copies the labeled demo draft and rejects TTS", async (t) => 
   assert.equal((await readFile(outputPath)).length, 1058444);
   await assert.rejects(
     bridge.synthesizeSpeech({ text: "hello", outputPath, workDir: root }),
-    UnsupportedCapabilityError,
+    (error: unknown) => {
+      assert.ok(error instanceof UnsupportedCapabilityError);
+      assert.match(error.reason, /Step Plan includes stepaudio-3-tts/u);
+      assert.match(error.reason, /personal API key/u);
+      return true;
+    },
   );
 });
