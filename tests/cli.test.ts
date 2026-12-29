@@ -31,13 +31,16 @@ test("demo command writes a replay result without subscription calls", async (t)
     rounds: Array<{ round: number; speech: { status: string } }>;
     finalBrief: { title: string };
     finalJudgement: { scores: { melody: number } };
+    project: { projectDir: string; tracks: string[] };
   };
   assert.match(result.notice, /not StepAudio 3 Music/u);
   assert.equal(result.finalBrief.title, "Rainy Window");
   assert.equal(result.finalJudgement.scores.melody, 3);
   assert.equal(result.rounds.length, 3);
   assert.ok(result.rounds.every((round) => round.speech.status === "unsupported"));
+  assert.deepEqual(result.project.tracks, ["mix"]);
   const saved = JSON.parse(await readFile(path.join(result.runDir, "result.json"), "utf8"));
   assert.equal(saved.finalBrief.title, "Rainy Window");
   assert.equal(saved.rounds.length, 3);
+  assert.equal(saved.project.projectDir, result.project.projectDir);
 });

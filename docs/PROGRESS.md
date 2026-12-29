@@ -98,6 +98,25 @@ Next:
 - Add the Pawmusic project adapter and validate its output against the real engine format.
 - Implement the realtime stretch only if a supported route appears; otherwise keep the documented blocker.
 
+## Step 5 — Pawmusic adapter
+
+**Status:** Complete
+
+Works:
+
+- Added `src/pawmusic/adapter.ts` with the real engine's `schema_version: 1` and `sound: 3` project shape.
+- Added stereo-audio fallback, one track per stem, and one track per MIDI asset.
+- Copies audio into `recordings/` with content-hash filenames and writes `memory.md` plus `pawmusic-agent.json`.
+- Wired export into the CLI so every completed run includes a Pawmusic project path.
+- `npm run check` passes: typecheck plus 36 tests.
+- `npm run build` passes.
+- `npm run demo` exports a three-round replay project.
+- Loaded the exported demo project with the real Pawmusic engine's `project.load_song`; one audio track was present and `recordings.problems` reported no missing or changed files.
+
+Next:
+
+Implement the realtime stretch only if a supported route appears; otherwise keep the documented blocker.
+
 ## Current blocker
 
 The subscription's Step Code CLI path reaches Step 5 and StepAudio 3 Chat, but not the music, TTS, ASR Max, Gen, or Realtime endpoints. The project will not use an API key or direct StepFun HTTP calls to work around this. The core loop and Pawmusic export will be completed and validated with recorded transcripts and a labeled demo draft.
