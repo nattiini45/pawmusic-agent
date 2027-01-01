@@ -299,3 +299,28 @@ Validation:
 Next:
 
 - Run the final release-candidate checklist, including measured audio/MIDI quality gates and owner-side Desktop validation.
+
+## Step 12 — Release candidate validation
+
+**Status:** Automated candidate passes; production release remains blocked by known quality gates
+
+Works:
+
+- Ran the full local release gate on the integrated UI: version alignment, typecheck, 111 tests, build, plugin packaging, plugin verification, and screenshot provenance.
+- Passed all seven CI checks on Linux and Windows with Node 22 and 24 for the UI remediation PR.
+- Ran a fresh three-round quota-free replay demo and exported a Pawmusic project.
+- Measured the replay WAV losslessly: 12.0 s, stereo 22.05 kHz PCM, -17.9 LUFS integrated, -6.6 dBFS true peak.
+- Passed the UI gate at 1440, 768, and 390 px in light and dark modes with zero errors and one non-blocking optional-state warning.
+- Passed accessibility audits at 560 and 390 px with zero violations; confirmed no horizontal overflow and successful refresh interaction at 390 px.
+- Recaptured all 16 shipped UI states from real fixtures and refreshed their provenance hashes.
+- Confirmed `npm pack --dry-run` includes the built CLI, fixtures, docs, scripts, and plugin source.
+
+Blockers and owner-side checks:
+
+- Live Music output still needs headroom control and duration acceptance; the recorded pilot measured +0.2 dBFS true peak and exceeded its requested duration.
+- MIDI reconstruction fidelity and loudness remain below the approval bar.
+- A fresh real-engine render was blocked because the local Pawmusic checkout has no `.venv` and system Python lacks `numpy`.
+- Step Code Desktop import, MCP startup, companion launch, and beside-chat positioning still require owner-side verification.
+- No new live paid calls were made during final validation; recorded prior spend remains about US$0.24 of the approved US$50 cap.
+
+Evidence: `docs/RELEASE_VALIDATION.md`
