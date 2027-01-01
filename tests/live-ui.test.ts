@@ -291,7 +291,7 @@ test("live server serves UI, state, SSE updates, audio ranges, and same-origin a
   t.after(() => server.close());
 
   const state = await (await fetch(`${server.url}/api/state`)).json();
-  assert.equal(state.run.title, "Live");
+  assert.equal(state.run?.title, "Live", state.error ?? "run missing");
   assert.equal(state.revision, 1);
   for (const route of ["/", "/styles.css", "/app.js", "/pipeline.js"]) {
     const response = await fetch(`${server.url}${route}`);
@@ -364,7 +364,7 @@ test("open-project reports file-manager spawn failures", async (t) => {
   try {
     const port = new URL(server.url).port;
     const response = await fetch(`${server.url}/api/open-project`, { method: "POST", headers: { Origin: `http://127.0.0.1:${port}` } });
-    assert.equal(response.status, 500);
+    assert.equal(response.status, 500, await response.text());
   } finally {
     if (previousPath === undefined) delete process.env.PATH;
     else process.env.PATH = previousPath;

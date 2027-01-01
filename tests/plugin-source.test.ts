@@ -20,10 +20,10 @@ test("plugin manifest declares only real declarative resources", async () => {
 });
 
 test("plugin skill has valid frontmatter and safe operating rules", async () => {
-  const skill = await readFile(
+  const skill = (await readFile(
     path.join(pluginRoot, "skills/pawmusic-agent/SKILL.md"),
     "utf8",
-  );
+  )).replace(/\r\n/gu, "\n");
   const frontmatter = skill.match(/^---\n([\s\S]*?)\n---\n/u)?.[1];
   assert.ok(frontmatter);
   assert.match(frontmatter, /^name: pawmusic-agent$/mu);
