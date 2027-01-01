@@ -172,4 +172,12 @@ npx tsx src/cli.ts capabilities --bridge plugin
 
 Tests replay fixtures under `fixtures/transcripts/`; they do not make live model calls. Run artifacts are ignored by Git and stay under `runs/`.
 
-Progress and blockers are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
+Use [AGENTS.md](AGENTS.md) for agent-facing commands and conventions, and [CONTRIBUTING.md](CONTRIBUTING.md) for the PR workflow and definition of done.
+
+Run the repeatable release gate with:
+
+```bash
+npm run release:check
+```
+
+Follow [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) before tagging a release. Progress and blockers are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).

@@ -270,3 +270,32 @@ Pending owner-side checks:
 - Confirm Desktop starts the MCP connector and opens the companion window.
 - Confirm best-effort beside-chat positioning on the owner's display.
 - Run the quota-free UI trial and optional replay MIDI recreation trial from a new conversation.
+
+## Step 11 — Workflow integration and release hardening
+
+**Status:** Complete
+
+Works:
+
+- Created protected `main` and made it the default branch.
+- Added repository-owned CI for typecheck, tests, build, plugin packaging, screenshot provenance, npm packaging, and replay demo on Linux and Windows with Node 22 and 24.
+- Required all seven CI checks and one approving review on `main`.
+- Rebased the complete feature stack onto CI-enabled `main` and integrated it through PR #11.
+- Closed superseded draft PRs #1–#9.
+- Stabilized the flaky UI tests with deterministic launcher tests and event-driven SSE reads.
+- Fixed Windows path-alias handling in the live server and added a junction/symlink regression test.
+- Aligned package, lockfile, CLI, plugin manifest, and MCP server on version `0.3.0`.
+- Added `verify:version`, repeatable `release:check`, manifest-derived plugin ZIP naming, and credential-stripped Step Code child environments.
+- Added `AGENTS.md`, `CONTRIBUTING.md`, PR template, and release checklist.
+
+Validation:
+
+- `npm run release:check` passes: typecheck plus 111 tests, build, version gate, plugin packaging, plugin verification, and screenshot provenance.
+- Integration CI passed all Linux/Windows Node 22/24 jobs.
+- Release-hardening CI passed all Linux/Windows Node 22/24 jobs.
+- `node dist/cli.js version` returns `0.3.0`.
+- `npm pack --dry-run` includes the built CLI, fixtures, docs, scripts, and plugin source.
+
+Next:
+
+- Run the final release-candidate checklist, including measured audio/MIDI quality gates and owner-side Desktop validation.

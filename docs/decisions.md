@@ -79,12 +79,23 @@ The CLI bridge launches `step` with argument arrays, captures JSONL, and extract
 
 ## ADR-008: Stacked feature branches and draft PRs
 
-**Status:** Accepted
+**Status:** Superseded by ADR-014
 **Date:** 2026-12-29
 
 Each implementation step gets a feature branch and a draft PR. The repository was empty, so the first pushed branch became the repository default branch and no `main` ref exists. Creating `main` would require pushing to `main`, which is forbidden.
 
 Branches are therefore stacked: each draft PR targets the previous step branch. The probe-step PR cannot be opened because there is no distinct base ref; this is recorded in `docs/PROGRESS.md`. The scaffold PR targets `probe/stepcode-pawmusic`.
+
+## ADR-014: Protected main and small integration PRs
+
+**Status:** Accepted
+**Date:** 2027-01-01
+
+The repository now has a protected `main` branch. Pull requests target `main` directly, require one approval, and must pass the repository-owned CI checks on Linux and Windows with Node 22 and 24.
+
+Work is delivered as small, cohesive PRs rather than stacked draft chains. The existing feature stack was rebased onto the CI-enabled `main` and integrated through one reviewable PR; the superseded draft PRs were closed.
+
+Live paid calls require an owner-approved cap and recorded usage. Release readiness requires the automated gate plus the audio, MIDI, and Desktop checks in `docs/RELEASE_CHECKLIST.md`.
 
 ## ADR-009: Ship a declarative plugin launcher around the CLI bridge
 
