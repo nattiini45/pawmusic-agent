@@ -2,11 +2,17 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
+import re
 from pathlib import Path, PurePosixPath
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path("plugins/pawmusic-agent").resolve(strict=True)
-OUTPUT = Path("dist/pawmusic-agent-0.3.0.zip").resolve(strict=False)
+MANIFEST = json.loads((ROOT / "step.plugin.json").read_text(encoding="utf-8"))
+VERSION = MANIFEST.get("version")
+if not isinstance(VERSION, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?", VERSION):
+    raise ValueError("Plugin manifest version must be a valid semantic version")
+OUTPUT = Path(f"dist/pawmusic-agent-{VERSION}.zip").resolve(strict=False)
 FILES = [
     "step.plugin.json",
     "README.md",

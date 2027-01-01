@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { CliBridge } from "./bridges/cli.ts";
@@ -15,7 +16,7 @@ import type { MusicRunResult } from "./core/types.ts";
 import { exportPawmusicProject } from "./pawmusic/adapter.ts";
 import { PawmusicRenderError } from "./pawmusic/renderer.ts";
 
-const VERSION = "0.1.0";
+const { version: VERSION } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
 const DEFAULT_IDEA = "lo-fi intro, sadder chorus";
 
 export interface CliOptions {

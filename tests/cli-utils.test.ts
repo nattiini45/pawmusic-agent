@@ -8,7 +8,25 @@ import {
   audioMimeType,
   buildStepArgs,
   readAudioForExtension,
+  sanitizedChildEnv,
 } from "../src/bridges/stepcode-cli-utils.ts";
+
+test("sanitizedChildEnv strips credentials and preserves runtime variables", () => {
+  const env = sanitizedChildEnv({
+    PATH: "/runtime/bin",
+    STEP_API_KEY: "step-secret",
+    STEPCODE_TOKEN: "stepcode-secret",
+    GITHUB_TOKEN: "github-secret",
+    AWS_ACCESS_KEY_ID: "aws-secret",
+    PAWMUSIC_AUDIO_FILE: "C:/audio/draft.wav",
+  });
+  assert.equal(env.PATH, "/runtime/bin");
+  assert.equal(env.PAWMUSIC_AUDIO_FILE, "C:/audio/draft.wav");
+  assert.equal(env.STEP_API_KEY, undefined);
+  assert.equal(env.STEPCODE_TOKEN, undefined);
+  assert.equal(env.GITHUB_TOKEN, undefined);
+  assert.equal(env.AWS_ACCESS_KEY_ID, undefined);
+});
 
 test("buildStepArgs uses the non-interactive subscription route", () => {
   const args = buildStepArgs({

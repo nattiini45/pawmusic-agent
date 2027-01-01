@@ -1,6 +1,6 @@
 {
   "name": "pawmusic-agent",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "A Step Plan-powered music agent that plans, judges, revises, and exports Pawmusic projects.",
   "type": "module",
   "private": true,
@@ -20,9 +20,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
     "test": "tsx --test tests/*.test.ts tests/**/*.test.ts",
     "check": "npm run typecheck && npm test",
+    "verify:version": "node scripts/verify-version.mjs",
     "package:plugin": "python scripts/package-plugin.py",
     "verify:plugin": "python scripts/package-plugin.py --check",
     "verify:review": "node scripts/verify-review-provenance.mjs",
+    "release:check": "npm run verify:version && npm run check && npm run build && npm run package:plugin -- --replace && npm run verify:plugin && npm run verify:review",
     "demo": "tsx src/cli.ts demo"
   },
   "engines": {
