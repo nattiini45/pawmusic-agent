@@ -14,7 +14,7 @@ export function spawnSanitized(command, args, options = {}) {
   return spawn(command, args, { ...rest, env: childEnvironment(env) });
 }
 
-export function waitForSuccessfulLaunch(child, timeoutMs = 5000, graceMs = 150) {
+export function waitForSuccessfulLaunch(child, timeoutMs = 5000, graceMs = 750) {
   return new Promise((resolve) => {
     let settled = false;
     const finish = (value) => {

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { EventEmitter } from "node:events";
 import { mkdtemp, mkdir, readFile, realpath, rm, utimes, writeFile } from "node:fs/promises";
 import { createInterface, type Interface } from "node:readline";
 import os from "node:os";
@@ -266,17 +267,21 @@ test("MIDI activity promotes its owning run during auto-discovery", async (t) =>
   assert.equal(await stateModule.discoverLatestRunRoot(root), older);
 });
 
-test("browser launch does not report an immediately failing process as launched", async () => {
-  const previous = process.env.PAWMUSIC_BROWSER;
-  process.env.PAWMUSIC_BROWSER = process.execPath;
-  try {
-    const result = await windowModule.openPawmusicCompanion("http://127.0.0.1:1");
-    assert.equal(result.launched, false);
-    assert.equal(result.verified, false);
-  } finally {
-    if (previous === undefined) delete process.env.PAWMUSIC_BROWSER;
-    else process.env.PAWMUSIC_BROWSER = previous;
-  }
+test("launch waiter rejects a child that exits during the grace period", async () => {
+  const processModule: any = await import(pathToFileURL(path.join(pluginRoot, "server/process.mjs")).href);
+  const child = new EventEmitter();
+  const result = processModule.waitForSuccessfulLaunch(child, 1_000, 50);
+  child.emit("spawn");
+  setTimeout(() => child.emit("close", 1), 10);
+  assert.equal(await result, false);
+});
+
+test("launch waiter accepts a child that survives the grace period", async () => {
+  const processModule: any = await import(pathToFileURL(path.join(pluginRoot, "server/process.mjs")).href);
+  const child = new EventEmitter();
+  const result = processModule.waitForSuccessfulLaunch(child, 1_000, 10);
+  child.emit("spawn");
+  assert.equal(await result, true);
 });
 
 test("concurrent MCP watches serialize and close the previous server", { timeout: 15_000 }, async (t) => {

@@ -23,6 +23,23 @@ async function writeJson(filePath: string, value: unknown) {
   await writeFile(filePath, JSON.stringify(value, null, 2), "utf8");
 }
 
+async function readSseUntil(
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  predicate: (text: string) => boolean,
+  timeoutMs = 5_000,
+): Promise<string> {
+  const decoder = new TextDecoder();
+  const deadline = Date.now() + timeoutMs;
+  let text = "";
+  while (Date.now() < deadline) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    text += decoder.decode(value, { stream: true });
+    if (predicate(text)) return text;
+  }
+  throw new Error(`Timed out waiting for SSE state. Last events: ${text.slice(-500)}`);
+}
+
 async function writeCompleteProject(projectDir: string) {
   await mkdir(projectDir, { recursive: true });
   await writeJson(path.join(projectDir, "song.json"), { schema_version: 1, sound: 3 });
@@ -304,14 +321,17 @@ test("live server serves UI, state, SSE updates, audio ranges, and same-origin a
   const controller = new AbortController();
   const events = await fetch(`${server.url}/api/events`, { signal: controller.signal });
   const reader = events.body!.getReader();
-  const first = new TextDecoder().decode((await reader.read()).value);
-  assert.match(first, /event: state/u);
-  await writeJson(resultPath, runResult("Updated", original));
-  const updated = await server.refresh();
-  assert.ok(updated.revision > state.revision);
-  const second = new TextDecoder().decode((await reader.read()).value);
-  assert.match(second, /Updated/u);
-  controller.abort();
+  try {
+    const first = await readSseUntil(reader, (text) => text.includes("event: state"));
+    assert.match(first, /event: state/u);
+    await writeJson(resultPath, runResult("Updated", original));
+    const updated = await server.refresh();
+    assert.ok(updated.revision > state.revision);
+    const second = await readSseUntil(reader, (text) => text.includes("Updated"));
+    assert.match(second, /Updated/u);
+  } finally {
+    controller.abort();
+  }
 });
 
 test("live server turns malformed run artifacts into a visible error state", async (t) => {
