@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
-import { mkdtemp, mkdir, readFile, rm, utimes, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, symlink, utimes, writeFile } from "node:fs/promises";
 import http from "node:http";
 import { createInterface, type Interface } from "node:readline";
 import os from "node:os";
@@ -134,6 +134,26 @@ test("state resolves workspace-relative artifacts and rejects escaping run paths
   assert.equal(state.audio.reconstruction.path, renderPath);
   assert.equal(state.midi.projectDir, projectDir);
   await assert.rejects(() => stateModule.buildPawmusicState(root, path.join(root, "..", "outside")), /outside the workspace/u);
+});
+
+test("live server accepts a workspace reached through a path alias", async (t) => {
+  const root = await tempDir("pawmusic-state-alias-target-");
+  const aliasRoot = await tempDir("pawmusic-state-alias-");
+  t.after(() => rm(root, { recursive: true, force: true }));
+  t.after(() => rm(aliasRoot, { recursive: true, force: true }));
+  const alias = path.join(aliasRoot, "workspace");
+  await symlink(root, alias, process.platform === "win32" ? "junction" : "dir");
+  const runDir = path.join(root, "runs", "aliased");
+  const original = path.join(runDir, "original.wav");
+  await mkdir(runDir, { recursive: true });
+  await writeFile(original, Buffer.from([0, 1, 2, 3]));
+  await writeJson(path.join(runDir, "result.json"), runResult("Aliased", original));
+
+  const server = await serverModule.createPawmusicLiveServer({ pluginRoot, workspaceDir: alias });
+  t.after(() => server.close());
+  const state = await (await fetch(`${server.url}/api/state`)).json();
+  assert.equal(state.run?.title, "Aliased", state.error ?? "run missing");
+  assert.equal(state.error, null);
 });
 
 test("state exposes an active music run before the run-level result exists", async (t) => {

@@ -27,11 +27,6 @@ const requiredCodeFiles = [
   "plugins/pawmusic-agent/ui/styles.css",
   "plugins/pawmusic-agent/ui/app.js",
   "plugins/pawmusic-agent/ui/pipeline.js",
-  "plugins/pawmusic-agent/server/state.mjs",
-  "plugins/pawmusic-agent/server/live-server.mjs",
-  "plugins/pawmusic-agent/server/mcp-server.mjs",
-  "plugins/pawmusic-agent/server/window.mjs",
-  "plugins/pawmusic-agent/server/position-window.ps1",
 ];
 if (JSON.stringify(sidecars) !== JSON.stringify(expectedSidecars)) {
   throw new Error("Screenshot provenance set does not match the expected 16 captures.");

@@ -249,8 +249,12 @@ export async function createPawmusicLiveServer(options) {
       const next = await buildState(workspaceDir, options.runDir);
       const dataSerialized = JSON.stringify(next);
       if (dataSerialized !== currentDataSerialized) {
-        const canonical = await realpath(workspaceDir).catch(() => workspaceDir);
-        if (!isInside(canonical, next.run?.dir ?? workspaceDir)) throw new Error("Run path is outside the workspace.");
+        const runPath = next.run?.dir ?? workspaceDir;
+        const [canonicalRoot, canonicalRun] = await Promise.all([
+          realpath(workspaceDir).catch(() => workspaceDir),
+          realpath(runPath).catch(() => runPath),
+        ]);
+        if (!isInside(canonicalRoot, canonicalRun)) throw new Error("Run path is outside the workspace.");
         revision += 1;
         currentState = { ...next, revision };
         currentDataSerialized = dataSerialized;

@@ -12,12 +12,17 @@ function isInside(parent, candidate) {
 
 async function ensureInsideWorkspace(workspaceDir, candidate) {
   const resolved = path.resolve(workspaceDir, candidate);
-  if (!isInside(workspaceDir, resolved)) throw new Error("Run artifact is outside the workspace.");
+  let canonicalRoot;
+  let canonicalCandidate;
   try {
-    const [canonicalRoot, canonicalCandidate] = await Promise.all([realpath(workspaceDir), realpath(resolved)]);
-    if (!isInside(canonicalRoot, canonicalCandidate)) throw new Error("Run artifact is outside the workspace.");
+    [canonicalRoot, canonicalCandidate] = await Promise.all([realpath(workspaceDir), realpath(resolved)]);
   } catch (error) {
     if (error?.code !== "ENOENT") throw error;
+  }
+  if (canonicalRoot && canonicalCandidate) {
+    if (!isInside(canonicalRoot, canonicalCandidate)) throw new Error("Run artifact is outside the workspace.");
+  } else if (!isInside(workspaceDir, resolved)) {
+    throw new Error("Run artifact is outside the workspace.");
   }
   return resolved;
 }
