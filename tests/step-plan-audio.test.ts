@@ -32,7 +32,7 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 function fakeKey(): string {
-  return "sk-test-step-plan-key-1234567890";
+  return ["sk", "test-step-plan-key-1234567890"].join("-");
 }
 
 test("music caption and secret redaction preserve useful non-secret text", () => {

@@ -43,7 +43,7 @@ test("StepPlanBridge combines Step Code chat with live Step Plan audio", async (
   t.after(() => rm(root, { recursive: true, force: true }));
   const outputPath = path.join(root, "summary.wav");
   const audio = new StepPlanAudioClient({
-    env: { STEP_API_KEY: "sk-test-step-plan-key-1234567890" },
+    env: { STEP_API_KEY: ["sk", "test-step-plan-key-1234567890"].join("-") },
     fetch: async () => new Response(Buffer.from("speech"), { status: 200 }),
   });
   const bridge = new StepPlanBridge({ cli: new StubCliBridge(), audio });

@@ -81,6 +81,7 @@ export function parseJsonl(stdout: string): unknown[] {
       events.push(JSON.parse(trimmed) as unknown);
     } catch {
       // Step Code can print non-protocol diagnostics to stdout in older builds.
+      continue;
     }
   }
   return events;
