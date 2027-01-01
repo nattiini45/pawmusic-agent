@@ -14,7 +14,9 @@ const elements = {
   errorStateMessage: byId("error-state-message"),
   retryButton: byId("retry-button"),
   emptyState: byId("empty-state"),
+  emptyRefreshButton: byId("empty-refresh-button"),
   liveContent: byId("live-content"),
+  main: byId("main"),
   audioNote: byId("audio-note"),
   originalSource: byId("original-source"),
   reconstructionRound: byId("reconstruction-round"),
@@ -98,6 +100,11 @@ function setError(message, title = "Live state needs attention") {
   elements.errorMessage.textContent = message ?? "";
 }
 
+function setViewState(state) {
+  elements.main.dataset.state = state;
+  elements.main.setAttribute("aria-busy", state === "loading" ? "true" : "false");
+}
+
 function scoreChips(scores) {
   const row = makeElement("div", "score-row");
   for (const score of scores ?? []) {
@@ -139,7 +146,7 @@ function renderHeader(state) {
     bridgeLabel(run.bridge),
     run.status && run.status !== "complete" ? humanize(run.status) : "",
   ].filter(Boolean);
-  elements.runMeta.textContent = meta.join(" · ") || "Pawmusic run in progress";
+  elements.runMeta.textContent = meta.join(" / ") || "Pawmusic run in progress";
 }
 
 function initAudioPlayers() {
@@ -266,7 +273,7 @@ function renderMidi(state) {
     midi.activeRound ? `Round ${midi.activeRound}` : "",
     bridgeLabel(midi.bridge),
     midi.notice,
-  ].filter(Boolean).join(" · ") || "Editable Pawmusic MIDI and render evidence.";
+  ].filter(Boolean).join(" / ") || "Editable Pawmusic MIDI and render evidence.";
   elements.midiStatus.textContent = midi.satisfied ? "Satisfied" : humanize(midi.status || (rendered ? "rendered" : "in progress"));
   elements.midiStatus.dataset.tone = midi.satisfied || midi.status === "complete" ? "good" : "warn";
   clearElement(elements.midiScores);
@@ -359,6 +366,7 @@ function renderState(state) {
   renderMidi(state);
   renderPaths(state);
   const hasRun = Boolean(state?.run);
+  setViewState(hasRun ? "filled" : "empty");
   elements.loadingState.hidden = true;
   elements.errorState.hidden = true;
   elements.emptyState.hidden = hasRun;
@@ -377,6 +385,7 @@ function projectTarget(state) {
 }
 
 function renderFatalError(message) {
+  setViewState("error");
   elements.loadingState.hidden = true;
   elements.emptyState.hidden = true;
   elements.liveContent.hidden = true;
@@ -459,5 +468,6 @@ requestState()
   });
 elements.refreshButton.addEventListener("click", () => { void refreshState(true); });
 elements.retryButton.addEventListener("click", () => { void refreshState(true); });
+elements.emptyRefreshButton.addEventListener("click", () => { void refreshState(true); });
 elements.openProject.addEventListener("click", () => { void openProject(); });
 window.addEventListener("beforeunload", () => eventSource?.close());
