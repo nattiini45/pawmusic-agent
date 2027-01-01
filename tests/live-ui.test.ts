@@ -464,6 +464,9 @@ test("plugin ships the live UI and declares its local MCP connector", async () =
   assert.match(html, /data-audio-player="reconstruction"/u);
   assert.match(html, /id="loading-state"/u);
   assert.match(html, /id="error-state"/u);
+  assert.match(html, /data-states="filled loading empty error"/u);
+  assert.match(html, /data-when="filled"/u);
+  assert.match(html, /id="empty-refresh-button"/u);
   assert.match(html, /id="original-source"/u);
   assert.match(html, /data-stage-state/u);
   assert.match(app, /new EventSource\("\/api\/events"\)/u);

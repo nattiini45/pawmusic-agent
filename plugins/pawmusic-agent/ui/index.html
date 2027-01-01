@@ -48,35 +48,36 @@
       </ol>
     </header>
 
-    <main id="main" class="main-content" tabindex="-1" aria-busy="true">
+    <main id="main" class="main-content" tabindex="-1" aria-busy="true" data-states="filled loading empty error" data-state="loading">
       <div id="error-banner" class="error-banner" role="alert" hidden>
         <svg aria-hidden="true"><use href="#icon-alert"></use></svg>
         <div><strong id="error-title">Live state needs attention</strong><p id="error-message"></p></div>
       </div>
 
-      <section id="loading-state" class="state-page" aria-labelledby="loading-title">
+      <section id="loading-state" class="state-page" aria-labelledby="loading-title" data-when="loading" aria-busy="true">
         <div class="loading-mark" aria-hidden="true"><svg><use href="#icon-wave"></use></svg></div>
         <h2 id="loading-title">Connecting to Pawmusic</h2>
         <p>Reading local run artifacts and opening the live session.</p>
       </section>
 
-      <section id="error-state" class="state-page" aria-labelledby="error-state-title" hidden>
+      <section id="error-state" class="state-page" aria-labelledby="error-state-title" data-when="error" hidden>
         <svg class="state-icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
         <h2 id="error-state-title">Live state unavailable</h2>
         <p id="error-state-message">The local run artifacts could not be read.</p>
         <button id="retry-button" class="primary-button" type="button"><svg aria-hidden="true"><use href="#icon-refresh"></use></svg><span>Try again</span></button>
       </section>
 
-      <section id="empty-state" class="empty-state" aria-labelledby="empty-title" hidden>
+      <section id="empty-state" class="empty-state" aria-labelledby="empty-title" data-when="empty" hidden>
         <div class="empty-heading">
           <svg class="empty-icon" aria-hidden="true"><use href="#icon-wave"></use></svg>
           <h2 id="empty-title">No run in view</h2>
         </div>
         <p>The companion is connected and watching this workspace. Run the Pawmusic Agent skill or refresh after a replay demo.</p>
         <p class="path-hint">Watching <code>runs/**/result.json</code> and <code>.pawstack/audio-pilot/**/result.json</code>.</p>
+        <button id="empty-refresh-button" class="primary-button" type="button" data-recovery><svg aria-hidden="true"><use href="#icon-refresh"></use></svg><span>Refresh for a run</span></button>
       </section>
 
-      <div id="live-content" hidden>
+      <div id="live-content" data-when="filled" hidden>
         <section class="panel audio-panel" aria-labelledby="audio-heading">
           <div class="section-heading">
             <div><h2 id="audio-heading">Listen</h2><p id="audio-note" class="section-note">Compare the generated draft with the Pawmusic render.</p></div>

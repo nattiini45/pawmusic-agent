@@ -88,7 +88,7 @@ typography:
     letterSpacing: "normal"
   product-label:
     fontFamily: "\"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif"
-    fontSize: "13px"
+    fontSize: "14px"
     fontWeight: 700
     lineHeight: 1.45
     letterSpacing: "0.01em"
@@ -130,32 +130,32 @@ components:
     typography: "{typography.control}"
     rounded: "{rounded.control}"
     padding: "0 15px"
-    height: "40px"
+    height: "44px"
   primary-button-hover:
     backgroundColor: "{colors.cobalt-dark}"
     textColor: "{colors.white}"
     typography: "{typography.control}"
     rounded: "{rounded.control}"
     padding: "0 15px"
-    height: "40px"
+    height: "44px"
   icon-button:
     backgroundColor: "transparent"
     textColor: "{colors.header-text}"
     rounded: "{rounded.control}"
-    width: "36px"
-    height: "36px"
+    width: "44px"
+    height: "44px"
   icon-button-hover:
     backgroundColor: "{colors.header-hover}"
     textColor: "{colors.header-text}"
     rounded: "{rounded.control}"
-    width: "36px"
-    height: "36px"
+    width: "44px"
+    height: "44px"
   play-button:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.white}"
     rounded: "{rounded.circle}"
-    width: "36px"
-    height: "36px"
+    width: "44px"
+    height: "44px"
   panel:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -325,16 +325,15 @@ Audio transports stack with an 8px gap by default. At 481px and wider they becom
 
 ## Elevation & Depth
 
-The system is flat by default. Cool paper, white panels, the graphite header, and 1px dividers carry most separation. Four localized shadows add hierarchy without glass or gradients: the toast, the upward action-bar separation, the seek thumb, and the active-stage halo.
+The system is flat by default. Cool paper, white panels, the graphite header, and 1px dividers carry most separation. Three localized shadows add hierarchy without glass or gradients: the toast, the seek thumb, and the active-stage halo.
 
 ### Shadow Vocabulary
 - **Toast shadow** (`box-shadow: 0 10px 30px rgb(24 33 43 / 8%)`): the graphite toast only.
-- **Action-bar shadow** (`box-shadow: 0 -8px 24px rgb(24 33 43 / 4%)`): lifts the bottom action frame above scrolling evidence.
 - **Seek-thumb shadow** (`box-shadow: 0 1px 4px rgb(24 33 43 / 22%)`): gives the range thumb a small physical edge.
 - **Active-stage halo** (`box-shadow: 0 0 0 4px rgb(255 171 102 / 12%)`): emphasizes the current pipeline marker.
 
 ### Named Rules
-**The Flat Evidence Rule.** Use surface tone and 1px rules for separation; reserve shadows for the toast, action bar, seek thumb, and active-stage halo.
+**The Flat Evidence Rule.** Use surface tone and 1px rules for separation; reserve shadows for the toast, seek thumb, and active-stage halo.
 
 ## Shapes
 
@@ -345,11 +344,11 @@ Borders are thin and structural: 1px neutral dividers and control strokes, 2px p
 ## Components
 
 ### Buttons
-- **Shape:** 9px corners, 40px minimum height, 8px icon/label gap, 18px SVG icons.
+- **Shape:** 9px corners, 44px minimum height, 8px icon/label gap, 18px SVG icons.
 - **Primary:** cobalt background, white text, 650 weight, 0px 15px padding; used for Open project, Open MIDI project, Open run folder, and Try again.
 - **Hover / Focus:** cobalt-dark background and border on hover; 3px signal-orange focus ring with 3px offset. Disabled controls keep their colors at 48% opacity and use a not-allowed cursor.
-- **Icon:** 36px square, transparent background, 1px cool header border, header-text glyph; hover uses header-hover fill and a stronger border.
-- **Play:** 36px cobalt circle with an 18px inline play/pause glyph; hover uses cobalt-dark.
+- **Icon:** 44px square, transparent background, 1px cool header border, header-text glyph; hover uses header-hover fill and a stronger border.
+- **Play:** 44px cobalt circle with an 18px inline play/pause glyph; hover uses cobalt-dark.
 
 ### Chips
 - **Status Badge:** 23px minimum height, 2px 8px padding, 999px radius, 11px 700 label; neutral by default, green-soft/green for good, orange-soft/orange for warn.
@@ -358,12 +357,12 @@ Borders are thin and structural: 1px neutral dividers and control strokes, 2px p
 ### Cards / Containers
 - **Corner Style:** panels are square-edged; audio players and error banners use 12px.
 - **Background:** white panels, faint cool audio surfaces, red-soft alerts.
-- **Shadow Strategy:** none on panels or audio players; see Elevation & Depth for the four localized shadows.
+- **Shadow Strategy:** none on panels or audio players; see Elevation & Depth for the three localized shadows.
 - **Border:** 1px line dividers and control strokes; panels use a bottom rule rather than a full card outline.
 - **Internal Padding:** 17px 20px for panels, 10px 12px 9px for audio players, 13px 14px for error banners.
 
 ### Inputs / Fields
-- **Style:** the seek input is an 18px-high native range with a 4px neutral track and cobalt thumb/progress.
+- **Style:** the seek input is a 44px-high native range with a 4px neutral track and cobalt thumb/progress.
 - **Focus:** the global 3px signal-orange ring with 3px offset.
 - **Error / Disabled:** disabled seeks use a not-allowed cursor; audio errors appear as red status copy and disable the affected play/seek controls.
 
@@ -373,7 +372,7 @@ Borders are thin and structural: 1px neutral dividers and control strokes, 2px p
 - **Mobile treatment:** the pipeline remains five columns at every width; only surrounding padding and title size change.
 
 ### Audio Transport
-Each transport pairs a circular play button, seek range, and monospace current/total time in a 36px / flexible / auto grid. At 481px and wider, or 430px and below, the time moves beneath the seek. The play glyph swaps between authored play and pause SVG paths, and each source can be hidden independently when its artifact is unavailable.
+Each transport pairs a circular play button, seek range, and monospace current/total time in a 44px / flexible / auto grid. At 481px and wider, or 430px and below, the time moves beneath the seek. The play glyph swaps between authored play and pause SVG paths, and each source can be hidden independently when its artifact is unavailable.
 
 ### Judged Round Ledger
 Rounds are ruled list rows rather than cards. Each row pairs a round heading with a text status badge, a wrapping score-chip row, an optional summary, and an optional Top fixes disclosure. Complete unsatisfied rounds use warning tones; satisfied rounds use good tones.
