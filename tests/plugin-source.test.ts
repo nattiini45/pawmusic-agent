@@ -19,6 +19,16 @@ test("plugin manifest declares only real declarative resources", async () => {
   assert.equal((await stat(path.join(pluginRoot, "skills"))).isDirectory(), true);
 });
 
+test("release versions stay aligned", async () => {
+  const packageJson = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+  const lockfile = JSON.parse(await readFile(new URL("../package-lock.json", import.meta.url), "utf8"));
+  const manifest = JSON.parse(await readFile(path.join(pluginRoot, "step.plugin.json"), "utf8"));
+  assert.equal(packageJson.version, "0.3.0");
+  assert.equal(lockfile.version, packageJson.version);
+  assert.equal(lockfile.packages[""].version, packageJson.version);
+  assert.equal(manifest.version, packageJson.version);
+});
+
 test("plugin skill has valid frontmatter and safe operating rules", async () => {
   const skill = (await readFile(
     path.join(pluginRoot, "skills/pawmusic-agent/SKILL.md"),

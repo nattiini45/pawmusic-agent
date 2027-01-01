@@ -12,6 +12,15 @@ const audioMimeTypes: Record<string, string> = {
   ".m4a": "audio/mp4",
 };
 
+const SENSITIVE_NAME = /(?:API_?KEY|ACCESS_?KEY|PRIVATE_?KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|AUTH)/iu;
+
+export function sanitizedChildEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
+  const merged = { ...process.env, ...extra };
+  return Object.fromEntries(Object.entries(merged).filter(([name, value]) => (
+    value !== undefined && !SENSITIVE_NAME.test(name)
+  )));
+}
+
 function resolveExtensionPath(): string {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [

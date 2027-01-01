@@ -54,7 +54,7 @@ import type {
   SynthesizeSpeechRequest,
   TranscribeRequest,
 } from "./types.ts";
-import { audioExtensionEnv, buildStepArgs } from "./stepcode-cli-utils.ts";
+import { audioExtensionEnv, buildStepArgs, sanitizedChildEnv } from "./stepcode-cli-utils.ts";
 
 export interface CliBridgeOptions {
   stepBin?: string;
@@ -156,10 +156,7 @@ export class CliBridge implements StepCodeBridge, MidiRecreationBridge {
       (resolve, reject) => {
         const child = spawn(this.stepBin, args, {
           cwd: this.cwd,
-          env: {
-            ...process.env,
-            ...(audioPaths.length > 0 ? audioExtensionEnv(audioPaths) : {}),
-          },
+          env: sanitizedChildEnv(audioPaths.length > 0 ? audioExtensionEnv(audioPaths) : {}),
           windowsHide: true,
           shell: false,
           stdio: ["ignore", "pipe", "pipe"],

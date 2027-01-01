@@ -1,12 +1,13 @@
 import { createInterface } from "node:readline";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPawmusicLiveServer } from "./live-server.mjs";
 import { openPawmusicCompanion } from "./window.mjs";
 
 const pluginRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const serverInfo = { name: "pawmusic-live", version: "0.3.0" };
+const manifest = JSON.parse(await readFile(path.join(pluginRoot, "step.plugin.json"), "utf8"));
+const serverInfo = { name: "pawmusic-live", version: manifest.version };
 let live = null;
 let workspaceDir = null;
 let runDir = null;
