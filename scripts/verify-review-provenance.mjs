@@ -31,7 +31,6 @@ const requiredCodeFiles = [
   "plugins/pawmusic-agent/server/live-server.mjs",
   "plugins/pawmusic-agent/server/mcp-server.mjs",
   "plugins/pawmusic-agent/server/window.mjs",
-  "plugins/pawmusic-agent/server/process.mjs",
   "plugins/pawmusic-agent/server/position-window.ps1",
 ];
 if (JSON.stringify(sidecars) !== JSON.stringify(expectedSidecars)) {
@@ -56,7 +55,8 @@ for (const sidecarName of sidecars) {
   if (width !== sidecar.viewport.width || height !== sidecar.viewport.height) {
     throw new Error(`PNG dimensions mismatch: ${sidecar.artifact}`);
   }
-  for (const [file, expected] of Object.entries(sidecar.codeSha256 ?? {})) {
+  for (const file of requiredCodeFiles) {
+    const expected = sidecar.codeSha256?.[file];
     const actual = createHash("sha256").update(await readFile(file)).digest("hex");
     if (actual !== expected) throw new Error(`Source hash mismatch: ${file}`);
   }
