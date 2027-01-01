@@ -180,4 +180,4 @@ Run the repeatable release gate with:
 npm run release:check
 ```
 
-Follow [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) before tagging a release. Progress and blockers are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
+Follow [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) before tagging a release. The latest candidate evidence is in [docs/RELEASE_VALIDATION.md](docs/RELEASE_VALIDATION.md). Progress and blockers are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
