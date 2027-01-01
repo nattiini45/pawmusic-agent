@@ -9,26 +9,29 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+function tryParseJson(text: string): unknown | undefined {
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
 export function parseJsonObject(text: string): unknown {
   const cleaned = text
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/\s*```$/i, "")
     .trim();
-  try {
-    return JSON.parse(cleaned) as unknown;
-  } catch {
-    const start = cleaned.indexOf("{");
-    const end = cleaned.lastIndexOf("}");
-    if (start >= 0 && end > start) {
-      try {
-        return JSON.parse(cleaned.slice(start, end + 1)) as unknown;
-      } catch {
-        // Fall through to the validation error below.
-      }
-    }
-    throw new ValidationError("Model response did not contain a JSON object.");
+  const direct = tryParseJson(cleaned);
+  if (direct !== undefined) return direct;
+  const start = cleaned.indexOf("{");
+  const end = cleaned.lastIndexOf("}");
+  if (start >= 0 && end > start) {
+    const embedded = tryParseJson(cleaned.slice(start, end + 1));
+    if (embedded !== undefined) return embedded;
   }
+  throw new ValidationError("Model response did not contain a JSON object.");
 }
 
 export function validateSongBrief(value: unknown): SongBrief {

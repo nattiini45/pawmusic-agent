@@ -46,13 +46,9 @@ function providerError(body: string): ProviderError {
 }
 
 async function parseJsonResponse(response: Response, context: string): Promise<Record<string, unknown>> {
-  try {
-    const parsed = (await response.json()) as unknown;
-    if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
-      return parsed as Record<string, unknown>;
-    }
-  } catch {
-    // Fall through to a typed provider-response error.
+  const parsed: unknown = await response.json().catch(() => null);
+  if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
+    return parsed as Record<string, unknown>;
   }
   throw new StepPlanAudioError(`${context} returned invalid JSON.`, "invalid_provider_response");
 }
