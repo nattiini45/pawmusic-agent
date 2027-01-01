@@ -224,8 +224,8 @@ test("concurrent refreshes serialize behind an in-flight stale read", async (t) 
   const secondPromise = server.refresh();
   releaseHold();
   const [first, second] = await Promise.all([firstPromise, secondPromise]);
-  assert.equal(first.run.title, "Old");
-  assert.equal(second.run.title, "New");
+  assert.equal(first.run?.title, "Old", first.error ?? "run missing");
+  assert.equal(second.run?.title, "New", second.error ?? "run missing");
 });
 
 test("open-project labels the run-folder fallback when the project is incomplete", async (t) => {
@@ -246,10 +246,11 @@ test("open-project labels the run-folder fallback when the project is incomplete
     method: "POST",
     headers: { Origin: `http://127.0.0.1:${port}` },
   });
-  assert.equal(response.status, 200);
+  const responseBody = await response.text();
+  assert.equal(response.status, 200, responseBody);
   const canonicalRunDir = await realpath(runDir);
   assert.equal(openedTarget, canonicalRunDir);
-  assert.deepEqual(await response.json(), { requested: true, kind: "run-folder", target: canonicalRunDir });
+  assert.deepEqual(JSON.parse(responseBody), { requested: true, kind: "run-folder", target: canonicalRunDir });
 });
 
 test("MIDI activity promotes its owning run during auto-discovery", async (t) => {
